@@ -22,14 +22,21 @@ At add time the app pins the publisher key derived from the fingerprint. The fin
 
 The directory is a curated link index, not a signature authority. Approval by merge is moderation, not endorsement of provider code. CI enforces that the fingerprint recorded in `directory.json` matches the **live** registry's `displayFingerprint` and `fingerprint` (so a pull request cannot list a family with a wrong or spoofed fingerprint), that the publisher id exists in the live registry, that the listed provider ids, versions, names, languages, content flags and install URLs match the live registry entries, and that the repository URL responds with HTTP 200.
 
+### Platform support (Web vs Desktop)
+
+- **Desktop app (Electron):** Runs every official and community family directly from the user's own IP with full header/Referer support and no account required (signing in only adds optional sync).
+- **Web app (invite-only PWA):** Routes **only reviewed, owner-signed official families that pass Cloudflare Worker egress** (`manhwaus`, `asurascans`, `apollcomics`, `mangagoku`) plus MangaDex through the shared Cloudflare gateway. Datacenter-blocked sources (such as `remanga`, blocked by DDoS-Guard from both Cloudflare Workers and Vercel) and all **community families** never use the gateway and stay **Desktop only**.
+
 ## Official families
 
-| Family | Publisher | Provider(s) | Fingerprint | Links |
-| --- | --- | --- | --- | --- |
-| MangaVerse YiiMadara recipes | `yiimadara-publisher` | `manhwaus` (en) | `ZdBO h5Fm DN5- kEBe rvir 2Q` | [Pages](https://brainervirus.github.io/mv-recipes-yiimadara/) · [Repo](https://github.com/BrainerVirus/mv-recipes-yiimadara) · [Registry](https://brainervirus.github.io/mv-recipes-yiimadara/index.json) |
-| MangaVerse Asura-family recipes | `brainervirus` | `asurascans` (en) | `vhzO V3tC NqpT 6kx9 teYA _A` | [Pages](https://brainervirus.github.io/mv-recipes-asura/) · [Repo](https://github.com/BrainerVirus/mv-recipes-asura) · [Registry](https://brainervirus.github.io/mv-recipes-asura/index.json) |
-| MangaVerse Madara-family recipes | `madara-family-publisher` | `apollcomics` (es) | `IcFY _PwY pYID Olg8 Zs5G hQ` | [Pages](https://brainervirus.github.io/mv-recipes-madara/) · [Repo](https://github.com/BrainerVirus/mv-recipes-madara) · [Registry](https://brainervirus.github.io/mv-recipes-madara/index.json) |
-| MangaVerse MangaBox-family recipes | `brainervirus` | `mangagoku` (en) | `YHER sKHD LDx3 4Fqq Goz2 yg` | [Pages](https://brainervirus.github.io/mv-recipes-mangabox/) · [Repo](https://github.com/BrainerVirus/mv-recipes-mangabox) · [Registry](https://brainervirus.github.io/mv-recipes-mangabox/index.json) |
+| Family | Publisher | Provider(s) | Platform | Fingerprint | Links |
+| --- | --- | --- | --- | --- | --- |
+| MangaVerse YiiMadara recipes | `yiimadara-publisher` | `manhwaus` (en) | Web (gateway) + Desktop | `ZdBO h5Fm DN5- kEBe rvir 2Q` | [Pages](https://brainervirus.github.io/mv-recipes-yiimadara/) · [Repo](https://github.com/BrainerVirus/mv-recipes-yiimadara) · [Registry](https://brainervirus.github.io/mv-recipes-yiimadara/index.json) |
+| MangaVerse Asura-family recipes | `brainervirus` | `asurascans` (en) | Web (gateway) + Desktop | `vhzO V3tC NqpT 6kx9 teYA _A` | [Pages](https://brainervirus.github.io/mv-recipes-asura/) · [Repo](https://github.com/BrainerVirus/mv-recipes-asura) · [Registry](https://brainervirus.github.io/mv-recipes-asura/index.json) |
+| MangaVerse Madara-family recipes | `madara-family-publisher` | `apollcomics` (es) | Web (gateway) + Desktop | `IcFY _PwY pYID Olg8 Zs5G hQ` | [Pages](https://brainervirus.github.io/mv-recipes-madara/) · [Repo](https://github.com/BrainerVirus/mv-recipes-madara) · [Registry](https://brainervirus.github.io/mv-recipes-madara/index.json) |
+| MangaVerse MangaBox-family recipes | `brainervirus` | `mangagoku` (en) | Web (gateway) + Desktop | `YHER sKHD LDx3 4Fqq Goz2 yg` | [Pages](https://brainervirus.github.io/mv-recipes-mangabox/) · [Repo](https://github.com/BrainerVirus/mv-recipes-mangabox) · [Registry](https://brainervirus.github.io/mv-recipes-mangabox/index.json) |
+
+*(Note: `mv-recipes-remanga` is an official **Desktop only** family — DDoS-Guard returns 403 to datacenter/gateway egress — and will be listed here once the directory schema supports its registry index.)*
 
 ## Tools and templates
 
