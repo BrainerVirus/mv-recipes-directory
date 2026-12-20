@@ -36,7 +36,7 @@ The directory is a curated link index, not a signature authority. Approval by me
 | MangaVerse Madara-family recipes | `madara-family-publisher` | `apollcomics` (es) | Web (gateway) + Desktop | `IcFY _PwY pYID Olg8 Zs5G hQ` | [Pages](https://brainervirus.github.io/mv-recipes-madara/) · [Repo](https://github.com/BrainerVirus/mv-recipes-madara) · [Registry](https://brainervirus.github.io/mv-recipes-madara/index.json) |
 | MangaVerse MangaBox-family recipes | `brainervirus` | `mangagoku` (en) | Web (gateway) + Desktop | `YHER sKHD LDx3 4Fqq Goz2 yg` | [Pages](https://brainervirus.github.io/mv-recipes-mangabox/) · [Repo](https://github.com/BrainerVirus/mv-recipes-mangabox) · [Registry](https://brainervirus.github.io/mv-recipes-mangabox/index.json) |
 
-*(Note: `mv-recipes-remanga` is an official **Desktop only** family — DDoS-Guard returns 403 to datacenter/gateway egress — and will be listed here once the directory schema supports its registry index.)*
+*(Note: `mv-recipes-remanga` is an official **Desktop only** family — DDoS-Guard returns 403 to datacenter/gateway egress — and will be listed here once the directory schema supports a Desktop-only platform field.)*
 
 ## Tools and templates
 
