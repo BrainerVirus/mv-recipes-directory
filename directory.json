@@ -1,0 +1,115 @@
+[
+  {
+    "name": "MangaVerse YiiMadara recipes",
+    "repo": "https://github.com/BrainerVirus/mv-recipes-yiimadara",
+    "pagesUrl": "https://brainervirus.github.io/mv-recipes-yiimadara/",
+    "registryIndexUrl": "https://brainervirus.github.io/mv-recipes-yiimadara/index.json",
+    "publisher": "yiimadara-publisher",
+    "fingerprint": "ZdBO h5Fm DN5- kEBe rvir 2Q",
+    "fingerprintFull": "ZdBOh5FmDN5-kEBervir2c5EIDdYWBRuOQmKEqODo8o",
+    "providers": [
+      {
+        "id": "manhwaus",
+        "name": "Manhwaus (recipe)",
+        "version": "1.0.0",
+        "languages": ["en"],
+        "contentFlags": {
+          "nsfw": true,
+          "suggestive": true,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-yiimadara/signed/manhwaus.json"
+      }
+    ],
+    "official": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "name": "MangaVerse Asura-family recipes",
+    "repo": "https://github.com/BrainerVirus/mv-recipes-asura",
+    "pagesUrl": "https://brainervirus.github.io/mv-recipes-asura/",
+    "registryIndexUrl": "https://brainervirus.github.io/mv-recipes-asura/index.json",
+    "publisher": "brainervirus",
+    "fingerprint": "vhzO V3tC NqpT 6kx9 teYA _A",
+    "fingerprintFull": "vhzOV3tCNqpT6kx9teYA_IgPF3AgeKeIRoRVhl7SC30",
+    "providers": [
+      {
+        "id": "asurascans",
+        "name": "Asura Scans",
+        "version": "1.0.0",
+        "languages": ["en"],
+        "contentFlags": {
+          "nsfw": false,
+          "suggestive": false,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-asura/signed/asurascans.json"
+      }
+    ],
+    "official": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "name": "MangaVerse Madara-family recipes",
+    "repo": "https://github.com/BrainerVirus/mv-recipes-madara",
+    "pagesUrl": "https://brainervirus.github.io/mv-recipes-madara/",
+    "registryIndexUrl": "https://brainervirus.github.io/mv-recipes-madara/index.json",
+    "publisher": "madara-family-publisher",
+    "fingerprint": "IcFY _PwY pYID Olg8 Zs5G hQ",
+    "fingerprintFull": "IcFY_PwYpYIDOlg8Zs5GhWHvsPnxLL6IpPKzYOT6C1I",
+    "providers": [
+      {
+        "id": "apollcomics",
+        "name": "ApollComics",
+        "version": "1.0.0",
+        "languages": ["es"],
+        "contentFlags": {
+          "nsfw": true,
+          "suggestive": true,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-madara/signed/apollcomics.json"
+      }
+    ],
+    "official": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "name": "MangaVerse MangaBox-family recipes",
+    "repo": "https://github.com/BrainerVirus/mv-recipes-mangabox",
+    "pagesUrl": "https://brainervirus.github.io/mv-recipes-mangabox/",
+    "registryIndexUrl": "https://brainervirus.github.io/mv-recipes-mangabox/index.json",
+    "publisher": "brainervirus",
+    "fingerprint": "YHER sKHD LDx3 4Fqq Goz2 yg",
+    "fingerprintFull": "YHERsKHDLDx34FqqGoz2yvPFvSi-nbj_BKFvaULg6Cc",
+    "providers": [
+      {
+        "id": "mangagoku",
+        "name": "MangaGoku",
+        "version": "1.0.0",
+        "languages": ["en"],
+        "contentFlags": {
+          "nsfw": true,
+          "suggestive": true,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-mangabox/signed/mangagoku.json"
+      }
+    ],
+    "official": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "name": "MangaVerse family recipe repo template",
+    "kind": "template",
+    "repo": "https://github.com/BrainerVirus/mangaverse-recipes-template",
+    "pagesUrl": "https://brainervirus.github.io/mangaverse-recipes-template/",
+    "registryIndexUrl": "https://brainervirus.github.io/mangaverse-recipes-template/index.json",
+    "publisher": "fixture-publisher",
+    "fingerprint": "DPHZ _NmI M9c9 RKZ3 KqTQ AA",
+    "fingerprintFull": "DPHZ_NmIM9c9RKZ3KqTQAJiBJ5RfLrBB1uKsSaQk8gQ",
+    "providers": [],
+    "official": true,
+    "addedAt": "2026-12-20"
+  }
+]

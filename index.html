@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MangaVerse provider directory</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --accent: light-dark(#4733ad, #bcb4ff);
+    --line: light-dark(#d7d5df, #46454f);
+    --muted: light-dark(#5b5966, #b7b4c4);
+  }
+  * {box-sizing: border-box}
+  body {
+    font: 1rem/1.55 system-ui;
+    margin: auto;
+    max-width: 60rem;
+    padding: 5vh 5vw;
+    overflow-wrap: anywhere;
+  }
+  h1 {
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    line-height: 1.1;
+    letter-spacing: -.045em;
+    margin: .4rem 0 .75rem;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 3.5vw, 2rem);
+    line-height: 1.15;
+    letter-spacing: -.03em;
+    margin: 2.5rem 0 .35rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.5rem;
+  }
+  h3 {margin: 0; font-size: 1.2rem}
+  h4 {margin: 0; font-size: 1rem}
+  p {margin: .4rem 0}
+  a, strong {color: var(--accent)}
+  a:hover, a:focus-visible {text-decoration: underline; text-underline-offset: .25em}
+  code {font-size: .95rem}
+  .lede, .section-intro {max-width: 52rem}
+  .muted {color: var(--muted)}
+  .links-line {display: flex; gap: .35rem; flex-wrap: wrap; align-items: center}
+  .family {
+    margin-block: 1.75rem;
+    border-top: 1px solid var(--line);
+    padding-top: 1.25rem;
+  }
+  .family-head {display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline}
+  .family > .fp {margin-top: .35rem}
+  .fp code {padding: .1rem .35rem; border: 1px solid var(--line); border-radius: .35rem}
+  .providers {display: grid; gap: .75rem}
+  .provider {
+    display: grid;
+    gap: .35rem;
+    margin-block: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--line);
+    border-radius: .75rem;
+  }
+  .provider > code {justify-self: start}
+  .meta {color: var(--muted)}
+  .flags {display: flex; gap: .4rem; flex-wrap: wrap}
+  .flag {
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .1rem .55rem;
+    font-size: .85rem;
+    color: var(--muted);
+  }
+  nav.actions {display: flex; gap: .75rem; flex-wrap: wrap; margin-top: .35rem}
+  nav.actions a {
+    padding: .7rem 1rem;
+    border: 1px solid var(--accent);
+    border-radius: .6rem;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  nav.actions a:first-child {background: var(--accent); color: Canvas}
+  .empty {color: var(--muted); font-style: italic}
+</style>
+<main>
+  <strong>MangaVerse extension directory</strong>
+  <h1>Providers</h1>
+  <p class="lede">Each family below publishes a signed registry on GitHub Pages. Compare the fingerprint with the publisher through a separate channel before installing. The app shows a review screen (domains, permissions, languages, content flags) before anything installs; on web, recipes run over direct GET requests only.</p>
+  <p class="links-line">
+    <a href="https://github.com/BrainerVirus/mv-recipes-directory#readme">README</a> ·
+    <a href="https://github.com/BrainerVirus/mv-recipes-directory/blob/main/CONTRIBUTING.md">Submit your provider</a> ·
+    <a href="directory.json">directory.json</a>
+  </p>
+  <div id="directory" aria-live="polite">Loading directory…</div>
+</main>
+<script type="module">
+  const root = document.querySelector('#directory');
+
+  const sections = [
+    {
+      title: 'Official',
+      intro: 'Families maintained by the MangaVerse owner.',
+      match: (entry) => entry.official === true && entry.kind !== 'template',
+      empty: '',
+    },
+    {
+      title: 'Community',
+      intro: 'Families published by community authors. The owner approves an entry by merging its pull request; CI checks the fingerprint against the live registry before merge.',
+      match: (entry) => entry.official === false && entry.kind !== 'template',
+      empty: 'No community families are listed yet. Submit yours with a pull request.',
+    },
+    {
+      title: 'Tools',
+      intro: 'Template repositories for publishing your own family registry.',
+      match: (entry) => entry.kind === 'template',
+      empty: '',
+    },
+  ];
+
+  function el(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function httpsHref(value) {
+    try {
+      const url = new URL(value);
+      return url.protocol === 'https:' ? url.href : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function link(href, label) {
+    const node = el('a', '', label);
+    node.href = href;
+    return node;
+  }
+
+  function renderProvider(family, provider) {
+    const row = el('div', 'provider');
+    row.append(el('h4', '', provider.name));
+    row.append(el('code', '', `${provider.id} · v${provider.version}`));
+
+    const meta = el('p', 'meta');
+    const languages = Array.isArray(provider.languages) ? provider.languages.join(', ') : '—';
+    meta.textContent = `Languages: ${languages}`;
+    row.append(meta);
+
+    const flags = el('div', 'flags');
+    for (const [flag, enabled] of Object.entries(provider.contentFlags ?? {})) {
+      flags.append(el('span', 'flag', `${flag}: ${enabled ? 'yes' : 'no'}`));
+    }
+    row.append(flags);
+
+    const fp = el('p', 'fp');
+    fp.append(el('span', 'muted', 'Fingerprint '));
+    fp.append(el('code', '', family.fingerprint));
+    row.append(fp);
+
+    const installUrl = httpsHref(provider.installUrl);
+    if (installUrl) {
+      const query = encodeURIComponent(installUrl) + '&fp=' + encodeURIComponent(family.fingerprint);
+      const nav = el('nav', 'actions');
+      nav.setAttribute('aria-label', provider.name);
+      nav.append(
+        link('https://mangaverse-web.vercel.app/providers/add?recipe=' + query, 'Add to web app'),
+        link('mangaverse://install-extension?url=' + query, 'Add to desktop app'),
+      );
+      row.append(nav);
+    }
+
+    return row;
+  }
+
+  function renderFamily(family) {
+    const card = el('article', 'family');
+
+    const head = el('div', 'family-head');
+    head.append(el('h3', '', family.name));
+    head.append(el('span', 'muted', `Publisher ${family.publisher}`));
+    card.append(head);
+
+    const fp = el('p', 'fp');
+    fp.append(el('span', 'muted', 'Fingerprint '));
+    fp.append(el('code', '', family.fingerprint));
+    card.append(fp);
+
+    const links = el('p', 'links-line');
+    const linksList = [
+      ['Family page', httpsHref(family.pagesUrl)],
+      ['Source repo', httpsHref(family.repo)],
+      ['Registry JSON', httpsHref(family.registryIndexUrl)],
+    ].filter(([, href]) => href);
+    linksList.forEach(([label, href], i) => {
+      if (i > 0) links.append(document.createTextNode(' · '));
+      links.append(link(href, label));
+    });
+    card.append(links);
+
+    if (Array.isArray(family.providers) && family.providers.length > 0) {
+      const list = el('div', 'providers');
+      for (const provider of family.providers) list.append(renderProvider(family, provider));
+      card.append(list);
+    } else if (family.kind === 'template') {
+      card.append(el('p', 'muted', 'Template repository — not an installable provider. Copy it to publish your own family pages and signed registry.'));
+    } else {
+      card.append(el('p', 'muted', 'This family lists no installable providers yet.'));
+    }
+
+    return card;
+  }
+
+  function renderSection(spec, families) {
+    const section = el('section');
+    section.append(el('h2', '', spec.title));
+    section.append(el('p', 'section-intro muted', spec.intro));
+    if (families.length === 0) {
+      if (spec.empty) section.append(el('p', 'empty', spec.empty));
+      return section;
+    }
+    for (const family of families) section.append(renderFamily(family));
+    return section;
+  }
+
+  try {
+    const response = await fetch('directory.json', { cache: 'no-cache' });
+    if (!response.ok) throw Error(`HTTP ${response.status}`);
+    const families = await response.json();
+    if (!Array.isArray(families)) throw Error('directory.json is not a list');
+    root.replaceChildren();
+    for (const spec of sections) {
+      root.append(renderSection(spec, families.filter(spec.match)));
+    }
+  } catch {
+    root.textContent = 'Could not load the directory. Reload this page or contact the directory maintainer.';
+  }
+</script>
+</html>
