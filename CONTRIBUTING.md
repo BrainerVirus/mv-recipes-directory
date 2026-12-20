@@ -118,6 +118,7 @@ Any failure produces a nonzero exit and a message naming the entry and the exact
 
 - The display fingerprint and full fingerprint are the publisher identity the app pins when a user adds a provider. Copy them exactly from your own family page / `index.json`.
 - The directory does not execute provider code and does not sign anything. Merging an entry approves a listing, not provider content.
+- **Community families are Desktop-only on web.** The MangaVerse web app's shared Cloudflare gateway only proxies MangaDex and reviewed, owner-signed official families that pass Cloudflare Worker egress; third-party community recipes never route through the gateway and run directly in the Electron desktop app from the user's own IP (no account required).
 - Submissions must not include cookies, credentials, or code or instructions that bypass access controls. Declare content flags honestly.
 - The owner may remove or reject an entry at any time — for example if the live registry disappears, stops matching the listing, or violates MangaVerse source policy.
 - A same-page fingerprint is not proof of identity; tell users to compare the fingerprint out-of-band with your published repository or channel.
