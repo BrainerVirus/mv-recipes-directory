@@ -20,6 +20,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - name: Run validator tests
+        run: node --test scripts/validate.test.mjs
       - name: Validate directory.json against live registries and repos
         run: node scripts/validate.mjs
 

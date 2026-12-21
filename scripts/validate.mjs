@@ -10,6 +10,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIRECTORY_PATH = path.join(ROOT, "directory.json");
 const TIMEOUT_MS = 30_000;
 const USER_AGENT = "mv-recipes-directory-validate";
+export const VALID_PLATFORMS = new Set(["desktop", "web"]);
 
 const failures = [];
 const passed = [];
@@ -68,67 +69,100 @@ async function fetchJson(url) {
   }
 }
 
-function validateEntryShape(entry, index) {
+export function validateEntryShape(entry, index, reportFailure = failure) {
   const at = `entries[${index}]`;
   if (!isPlainObject(entry)) {
-    failure(`${at}: entry must be an object`);
+    reportFailure(`${at}: entry must be an object`);
     return null;
   }
   const label = `${at}${isNonEmptyString(entry.name) ? ` (${entry.name})` : ""}`;
 
   if (!isNonEmptyString(entry.name)) {
-    failure(`${label}: "name" must be a non-empty string without leading/trailing whitespace`);
+    reportFailure(
+      `${label}: "name" must be a non-empty string without leading/trailing whitespace`,
+    );
   }
 
   if ("kind" in entry && entry.kind !== "template") {
-    failure(`${label}: "kind" must be omitted or "template"`);
+    reportFailure(`${label}: "kind" must be omitted or "template"`);
   }
 
   if (
     typeof entry.repo !== "string" ||
     !/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(entry.repo)
   ) {
-    failure(
+    reportFailure(
       `${label}: "repo" must be an https://github.com/<owner>/<repo> URL without trailing slash or query`,
     );
   }
 
   const pagesUrl = httpsUrl(entry.pagesUrl);
   if (!pagesUrl || !entry.pagesUrl.endsWith("/") || pagesUrl.search || pagesUrl.hash) {
-    failure(`${label}: "pagesUrl" must be an https URL ending in "/" with no query or hash`);
+    reportFailure(`${label}: "pagesUrl" must be an https URL ending in "/" with no query or hash`);
   }
 
   if (!httpsUrl(entry.registryIndexUrl)) {
-    failure(`${label}: "registryIndexUrl" must be an https URL`);
+    reportFailure(`${label}: "registryIndexUrl" must be an https URL`);
   } else if (
     typeof entry.pagesUrl === "string" &&
     entry.registryIndexUrl !== `${entry.pagesUrl}index.json`
   ) {
-    failure(
+    reportFailure(
       `${label}: "registryIndexUrl" must equal pagesUrl + "index.json" (${JSON.stringify(entry.pagesUrl + "index.json")})`,
     );
   }
 
   if (!isNonEmptyString(entry.publisher)) {
-    failure(
+    reportFailure(
       `${label}: "publisher" must be a non-empty string (the publisherId from your registry)`,
     );
   }
 
   if (!isNonEmptyString(entry.fingerprint) || !entry.fingerprint.includes(" ")) {
-    failure(
+    reportFailure(
       `${label}: "fingerprint" must be the grouped display fingerprint copied from the family page (e.g. "ZdBO h5Fm ...")`,
     );
   }
 
   if (!isNonEmptyString(entry.fingerprintFull)) {
-    failure(
+    reportFailure(
       `${label}: "fingerprintFull" must be a non-empty string (the full "fingerprint" from index.json)`,
     );
   }
 
   if (typeof entry.official !== "boolean") {
-    failure(`${label}: "official" must be true or false`);
+    reportFailure(`${label}: "official" must be true or false`);
+  }
+
+  if (entry.kind === "template") {
+    if ("platforms" in entry) {
+      reportFailure(
+        `${label}: template entries must omit "platforms" (the template is not an installable provider)`,
+      );
+    }
+  } else if (
+    !Array.isArray(entry.platforms) ||
+    entry.platforms.length === 0 ||
+    !entry.platforms.every(
+      (platform) => typeof platform === "string" && VALID_PLATFORMS.has(platform),
+    )
+  ) {
+    reportFailure(
+      `${label}: "platforms" must be a non-empty array containing "desktop" (and optionally "web" for official families)`,
+    );
+  } else {
+    const uniquePlatforms = new Set(entry.platforms);
+    if (uniquePlatforms.size !== entry.platforms.length) {
+      reportFailure(`${label}: "platforms" must not contain duplicate entries`);
+    }
+    if (!uniquePlatforms.has("desktop")) {
+      reportFailure(`${label}: "platforms" must include "desktop"`);
+    }
+    if (entry.official === false && uniquePlatforms.has("web")) {
+      reportFailure(
+        `${label}: community families cannot include "web" in "platforms" (community families are Desktop only; use ["desktop"])`,
+      );
+    }
   }
 
   if (
@@ -136,56 +170,56 @@ function validateEntryShape(entry, index) {
     !/^\d{4}-\d{2}-\d{2}$/.test(entry.addedAt) ||
     Number.isNaN(Date.parse(`${entry.addedAt}T00:00:00Z`))
   ) {
-    failure(`${label}: "addedAt" must be a date string in YYYY-MM-DD form`);
+    reportFailure(`${label}: "addedAt" must be a date string in YYYY-MM-DD form`);
   }
 
   if (!Array.isArray(entry.providers)) {
-    failure(`${label}: "providers" must be an array`);
+    reportFailure(`${label}: "providers" must be an array`);
   } else {
     if (entry.kind === "template" && entry.providers.length > 0) {
-      failure(
+      reportFailure(
         `${label}: template entries must have "providers": [] (the template is not an installable provider)`,
       );
     }
     entry.providers.forEach((provider, providerIndex) => {
       const pat = `${label}.providers[${providerIndex}]`;
       if (!isPlainObject(provider)) {
-        failure(`${pat}: provider must be an object`);
+        reportFailure(`${pat}: provider must be an object`);
         return;
       }
       if (!isNonEmptyString(provider.id) || /\s/.test(provider.id)) {
-        failure(`${pat}: "id" must be a non-empty providerId without whitespace`);
+        reportFailure(`${pat}: "id" must be a non-empty providerId without whitespace`);
       }
       if (!isNonEmptyString(provider.name)) {
-        failure(`${pat}: "name" must be a non-empty string`);
+        reportFailure(`${pat}: "name" must be a non-empty string`);
       }
       if (!isNonEmptyString(provider.version)) {
-        failure(`${pat}: "version" must be a non-empty string`);
+        reportFailure(`${pat}: "version" must be a non-empty string`);
       }
       if (
         !Array.isArray(provider.languages) ||
         provider.languages.length === 0 ||
         !provider.languages.every((language) => isNonEmptyString(language))
       ) {
-        failure(`${pat}: "languages" must be a non-empty array of non-empty strings`);
+        reportFailure(`${pat}: "languages" must be a non-empty array of non-empty strings`);
       }
       if (!isPlainObject(provider.contentFlags)) {
-        failure(`${pat}: "contentFlags" must be an object of booleans`);
+        reportFailure(`${pat}: "contentFlags" must be an object of booleans`);
       } else {
         const flags = provider.contentFlags;
         for (const [flag, value] of Object.entries(flags)) {
           if (typeof value !== "boolean") {
-            failure(`${pat}: "contentFlags.${flag}" must be a boolean`);
+            reportFailure(`${pat}: "contentFlags.${flag}" must be a boolean`);
           }
         }
         for (const required of ["nsfw", "suggestive", "violence"]) {
           if (typeof flags[required] !== "boolean") {
-            failure(`${pat}: "contentFlags" must include boolean "${required}"`);
+            reportFailure(`${pat}: "contentFlags" must include boolean "${required}"`);
           }
         }
       }
       if (!httpsUrl(provider.installUrl)) {
-        failure(
+        reportFailure(
           `${pat}: "installUrl" must be a public https URL (the entry's installUrl from your registry index.json)`,
         );
       }
@@ -435,7 +469,13 @@ async function verifyEntry(entry, index) {
         : entry.kind === "template"
           ? "template (not a provider)"
           : "no providers";
-    passed.push(`${label}: ${providerSummary} — fingerprint ${entry.fingerprint}`);
+    const platformSummary =
+      entry.kind === "template"
+        ? ""
+        : ` [${Array.isArray(entry.platforms) && entry.platforms.includes("web") ? "Web + Desktop" : "Desktop only"}]`;
+    passed.push(
+      `${label}: ${providerSummary}${platformSummary} — fingerprint ${entry.fingerprint}`,
+    );
   }
 }
 
@@ -486,4 +526,9 @@ async function main() {
   for (const line of passed.sort()) console.log(`  ✓ ${line}`);
 }
 
-await main();
+const isEntrypoint =
+  process.argv[1] !== undefined && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isEntrypoint) {
+  await main();
+}

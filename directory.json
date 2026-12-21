@@ -7,6 +7,7 @@
     "publisher": "yiimadara-publisher",
     "fingerprint": "ZdBO h5Fm DN5- kEBe rvir 2Q",
     "fingerprintFull": "ZdBOh5FmDN5-kEBervir2c5EIDdYWBRuOQmKEqODo8o",
+    "platforms": ["desktop", "web"],
     "providers": [
       {
         "id": "manhwaus",
@@ -32,6 +33,7 @@
     "publisher": "brainervirus",
     "fingerprint": "vhzO V3tC NqpT 6kx9 teYA _A",
     "fingerprintFull": "vhzOV3tCNqpT6kx9teYA_IgPF3AgeKeIRoRVhl7SC30",
+    "platforms": ["desktop", "web"],
     "providers": [
       {
         "id": "asurascans",
@@ -57,6 +59,7 @@
     "publisher": "madara-family-publisher",
     "fingerprint": "IcFY _PwY pYID Olg8 Zs5G hQ",
     "fingerprintFull": "IcFY_PwYpYIDOlg8Zs5GhWHvsPnxLL6IpPKzYOT6C1I",
+    "platforms": ["desktop", "web"],
     "providers": [
       {
         "id": "apollcomics",
@@ -82,6 +85,7 @@
     "publisher": "brainervirus",
     "fingerprint": "YHER sKHD LDx3 4Fqq Goz2 yg",
     "fingerprintFull": "YHERsKHDLDx34FqqGoz2yvPFvSi-nbj_BKFvaULg6Cc",
+    "platforms": ["desktop", "web"],
     "providers": [
       {
         "id": "mangagoku",
@@ -94,6 +98,32 @@
           "violence": true
         },
         "installUrl": "https://brainervirus.github.io/mv-recipes-mangabox/signed/mangagoku.json"
+      }
+    ],
+    "official": true,
+    "addedAt": "2026-12-20"
+  },
+  {
+    "name": "MangaVerse Remanga-family recipes",
+    "repo": "https://github.com/BrainerVirus/mv-recipes-remanga",
+    "pagesUrl": "https://brainervirus.github.io/mv-recipes-remanga/",
+    "registryIndexUrl": "https://brainervirus.github.io/mv-recipes-remanga/index.json",
+    "publisher": "brainervirus",
+    "fingerprint": "Brkh JWSC yy5Q __2Y PZil uQ",
+    "fingerprintFull": "BrkhJWSCyy5Q__2YPZiluSLcAcbd8LmfIgjEgBEScpQ",
+    "platforms": ["desktop"],
+    "providers": [
+      {
+        "id": "remanga",
+        "name": "Remanga",
+        "version": "1.0.0",
+        "languages": ["ru"],
+        "contentFlags": {
+          "nsfw": true,
+          "suggestive": true,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-remanga/signed/remanga.json"
       }
     ],
     "official": true,

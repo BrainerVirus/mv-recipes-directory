@@ -8,14 +8,14 @@ You need:
 
 - A **public GitHub repository** for your provider family, with a signed registry published on GitHub Pages.
 - A live `index.json` at `<pagesUrl>index.json` containing `publisherKeys`, `fingerprint`, `displayFingerprint` and `entries`, with every entry's `installUrl` serving a signed bundle.
-- The family's **Pages page** implementing **Add to web app** and **Add to desktop app** (the [family recipe repo template](https://github.com/BrainerVirus/mangaverse-recipes-template) does this out of the box).
+- The family's **Pages page** implementing **Add to desktop app** (and **Add to web app** if using the [family recipe repo template](https://github.com/BrainerVirus/mangaverse-recipes-template), which generates the add page out of the box). Note that community families are listed as **Desktop only** (`"platforms": ["desktop"]`) in this directory.
 - Your provider tested in the MangaVerse app.
 - Permission to list the family: you must be the publisher or have the publisher's permission.
 
 ## Process
 
 1. **Fork** `BrainerVirus/mv-recipes-directory` and create a branch from `main`.
-2. **Add one entry** to the top-level `directory.json` array with `"official": false`. Do not change any existing entry.
+2. **Add one entry** to the top-level `directory.json` array with `"official": false` and `"platforms": ["desktop"]`. Do not change any existing entry.
 3. **Copy the identity fields from your live registry.** Open your deployed `index.json` (or your family page) and copy:
    - `displayFingerprint` → `fingerprint` (grouped, with spaces, exact characters)
    - `fingerprint` → `fingerprintFull` (exact)
@@ -25,10 +25,11 @@ You need:
 4. **Run the validator locally:**
 
    ```sh
+   node --test scripts/validate.test.mjs
    node scripts/validate.mjs
    ```
 
-   Node 20 or newer is required (it uses the built-in `fetch`); there are no dependencies to install. The command exits `0` and prints one line per valid entry, or exits `1` with a reason for every problem.
+   Node 20 or newer is required (it uses the built-in `fetch` and `node:test`); there are no dependencies to install. The commands exit `0` and `validate.mjs` prints one line per valid entry, or exits `1` with a reason for every problem.
 
 5. **Commit and open a pull request** against `main`. Fill in the pull request template checklist.
 6. **Wait for CI.** The `Validate directory` check fetches every listed family's live registry and repository. A red check means the entry does not match reality — fix `directory.json` and push again.
@@ -50,6 +51,7 @@ Keep your entry in sync afterwards: when you publish a new provider version, add
 | `publisher` | string | yes | A `publisherId` from the live registry's `publisherKeys`. |
 | `fingerprint` | string | yes | The live registry's `displayFingerprint`, grouped with spaces, copied exactly. |
 | `fingerprintFull` | string | yes | The live registry's full `fingerprint`, copied exactly. |
+| `platforms` | string[] | yes (except template) | Supported platforms: `["desktop"]` or `["desktop", "web"]`. Must include `"desktop"`; community entries (`official: false`) must be `["desktop"]`; template entries (`kind: "template"`) must omit `platforms`. |
 | `providers` | array | yes | Provider objects (see below). For `kind: "template"` must be `[]`. |
 | `official` | boolean | yes | Must be `false` for community entries. |
 | `addedAt` | string | yes | Date in `YYYY-MM-DD` form. |
@@ -65,7 +67,7 @@ Each provider object:
 | `contentFlags` | object | yes | Boolean `nsfw`, `suggestive` and `violence` flags matching the live `descriptor.contentFlags`. |
 | `installUrl` | string | yes | The live entry's HTTPS `installUrl` (signed bundle URL), exact. |
 
-Template entries are the only exception for providers: they represent a repository tool, not an installable provider, so they have `"providers": []` and CI checks only that the live registry parses and its fingerprint and publisher match.
+Template entries are the only exception for providers and platforms: they represent a repository tool, not an installable provider, so they have `"providers": []`, omit `platforms`, and CI checks only that the live registry parses and its fingerprint and publisher match.
 
 ## Example community entry
 
@@ -78,6 +80,7 @@ Template entries are the only exception for providers: they represent a reposito
   "publisher": "example-publisher",
   "fingerprint": "AbCd EfGh IjKl MnOp QrSt Uv",
   "fingerprintFull": "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789ABCD",
+  "platforms": ["desktop"],
   "providers": [
     {
       "id": "examplescans",
@@ -103,7 +106,7 @@ Replace every value with the exact values from your own live `index.json`. The e
 
 `scripts/validate.mjs`:
 
-1. **Shape** of `directory.json`: required fields, types, HTTPS URLs, exact `registryIndexUrl = pagesUrl + "index.json"`, three boolean content flags, valid date, and no duplicate family name, repo, pages URL, index URL or provider id across the directory.
+1. **Shape** of `directory.json`: required fields, types, HTTPS URLs, exact `registryIndexUrl = pagesUrl + "index.json"`, valid `platforms` (`["desktop"]` for community families, omitted for template entries), three boolean content flags, valid date, and no duplicate family name, repo, pages URL, index URL or provider id across the directory.
 2. **Live registry** for every entry:
    - the URL loads and parses as JSON;
    - `displayFingerprint` equals `entry.fingerprint` (anti-spoof: a pull request cannot publish a wrong fingerprint for a live registry);
