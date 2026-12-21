@@ -90,7 +90,7 @@
       {
         "id": "mangagoku",
         "name": "MangaGoku",
-        "version": "1.0.0",
+        "version": "1.0.1",
         "languages": ["en"],
         "contentFlags": {
           "nsfw": true,
