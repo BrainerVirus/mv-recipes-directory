@@ -46,7 +46,7 @@
     border-top: 1px solid var(--line);
     padding-top: 1.25rem;
   }
-  .family-head {display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-items: baseline}
+  .family-head {display: flex; flex-wrap: wrap; gap: .35rem .75rem; align-items: center}
   .family > .fp {margin-top: .35rem}
   .fp code {padding: .1rem .35rem; border: 1px solid var(--line); border-radius: .35rem}
   .providers {display: grid; gap: .75rem}
@@ -58,7 +58,19 @@
     border: 1px solid var(--line);
     border-radius: .75rem;
   }
+  .provider-head {display: flex; flex-wrap: wrap; gap: .35rem .75rem; align-items: center}
   .provider > code {justify-self: start}
+  .badge {
+    display: inline-block;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: .1rem .6rem;
+    font-size: .85rem;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+  .badge-web-desktop {border-color: var(--accent); color: var(--accent)}
+  .badge-desktop-only {color: var(--muted)}
   .meta {color: var(--muted)}
   .flags {display: flex; gap: .4rem; flex-wrap: wrap}
   .flag {
@@ -82,7 +94,7 @@
 <main>
   <strong>MangaVerse extension directory</strong>
   <h1>Providers</h1>
-  <p class="lede">Each family below publishes a signed registry on GitHub Pages. Compare the fingerprint with the publisher through a separate channel before installing. The app shows a review screen (domains, permissions, languages, content flags) before anything installs; on web, recipes run over direct GET requests only.</p>
+  <p class="lede">Each family below publishes a signed registry on GitHub Pages. Compare the fingerprint with the publisher through a separate channel before installing. The app shows a review screen (domains, permissions, languages, content flags) before anything installs. Official families marked Web + Desktop work in both apps; Desktop only and community families run in the Electron desktop app.</p>
   <p class="links-line">
     <a href="https://github.com/BrainerVirus/mv-recipes-directory#readme">README</a> ·
     <a href="https://github.com/BrainerVirus/mv-recipes-directory/blob/main/CONTRIBUTING.md">Submit your provider</a> ·
@@ -136,9 +148,29 @@
     return node;
   }
 
+  function familySupportsWeb(family) {
+    return (
+      family.official === true &&
+      Array.isArray(family.platforms) &&
+      family.platforms.includes('web')
+    );
+  }
+
+  function platformBadge(family) {
+    const supportsWeb = familySupportsWeb(family);
+    return el(
+      'span',
+      `badge ${supportsWeb ? 'badge-web-desktop' : 'badge-desktop-only'}`,
+      supportsWeb ? 'Web + Desktop' : 'Desktop only',
+    );
+  }
+
   function renderProvider(family, provider) {
+    const supportsWeb = familySupportsWeb(family);
     const row = el('div', 'provider');
-    row.append(el('h4', '', provider.name));
+    const head = el('div', 'provider-head');
+    head.append(el('h4', '', provider.name), platformBadge(family));
+    row.append(head);
     row.append(el('code', '', `${provider.id} · v${provider.version}`));
 
     const meta = el('p', 'meta');
@@ -162,11 +194,18 @@
       const query = encodeURIComponent(installUrl) + '&fp=' + encodeURIComponent(family.fingerprint);
       const nav = el('nav', 'actions');
       nav.setAttribute('aria-label', provider.name);
+      if (supportsWeb) {
+        nav.append(
+          link('https://mangaverse-web.vercel.app/providers/add?recipe=' + query, 'Add to web app'),
+        );
+      }
       nav.append(
-        link('https://mangaverse-web.vercel.app/providers/add?recipe=' + query, 'Add to web app'),
         link('mangaverse://install-extension?url=' + query, 'Add to desktop app'),
       );
       row.append(nav);
+      if (!supportsWeb) {
+        row.append(el('p', 'meta', 'Desktop only — not available on the web app.'));
+      }
     }
 
     return row;
@@ -177,6 +216,7 @@
 
     const head = el('div', 'family-head');
     head.append(el('h3', '', family.name));
+    if (family.kind !== 'template') head.append(platformBadge(family));
     head.append(el('span', 'muted', `Publisher ${family.publisher}`));
     card.append(head);
 
