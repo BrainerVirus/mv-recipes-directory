@@ -1,0 +1,75 @@
+name: Build catalogue
+description: Builds the unsigned catalogue of one channel and checks it with the app's own code. Uses no secret.
+inputs:
+  channel:
+    description: stable or nightly
+    required: true
+  out:
+    description: Path of the unsigned document
+    required: true
+  gateway:
+    description: Gateway to check the web releases against; empty skips the check
+    default: ""
+  offline:
+    description: "'true' skips the family sites"
+    default: "false"
+  publishing:
+    description: "'false' only checks: any commit will do, and the pause branch may be missing"
+    default: "true"
+outputs:
+  digest:
+    description: SHA-256 of the unsigned document
+    value: ${{ steps.build.outputs.digest }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      with:
+        node-version: 24
+        package-manager-cache: false
+    - name: Build the unsigned catalogue
+      id: build
+      shell: bash
+      env:
+        CHANNEL: ${{ inputs.channel }}
+        OUT: ${{ inputs.out }}
+        GATEWAY: ${{ inputs.gateway }}
+        OFFLINE: ${{ inputs.offline }}
+        PUBLISHING: ${{ inputs.publishing }}
+      # The revision is the start time, taken before main and the pauses are read: a run that
+      # missed a change always has a lower revision than the run that published it, and is refused.
+      run: |
+        set -euo pipefail
+        started_at="$(date +%s)000"
+        read_args=(--out "$RUNNER_TEMP/pauses.json")
+        if [ "$PUBLISHING" = false ]; then
+          read_args+=(--allow-missing)
+        else
+          node scripts/check-current-main.mjs
+        fi
+        node scripts/pause-state.mjs read "${read_args[@]}"
+        args=(--channel "$CHANNEL" --out "$OUT" --started-at "$started_at" --pauses "$RUNNER_TEMP/pauses.json")
+        if [ -n "$GATEWAY" ]; then args+=(--gateway "$GATEWAY"); fi
+        if [ "$OFFLINE" = true ]; then args+=(--offline); fi
+        node scripts/build-catalog.mjs "${args[@]}"
+    # Move this pin forward when the catalogue format or the app's catalogue keys change.
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        repository: BrainerVirus/mangaverse
+        ref: becfcbb2c943082ecc4b1cab1d0903d46b9ca97e
+        path: .mangaverse
+        persist-credentials: false
+    - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      with:
+        package_json_file: .mangaverse/package.json
+    - name: Build the app's catalogue verifier
+      shell: bash
+      working-directory: .mangaverse
+      run: |
+        pnpm install --frozen-lockfile --ignore-scripts --filter mangaverse --filter '@app/extensions...'
+        pnpm exec turbo run build --filter=@app/extensions
+    - name: Check the catalogue with the app
+      shell: bash
+      env:
+        OUT: ${{ inputs.out }}
+      run: node scripts/check-with-app.mjs --app .mangaverse --file "$OUT"

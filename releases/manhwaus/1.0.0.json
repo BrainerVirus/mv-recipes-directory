@@ -1,0 +1,48 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "yiimadara-registry",
+    "publisherId": "yiimadara-publisher",
+    "providerId": "manhwaus",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "yiimadara-key-1",
+    "digest": "e1324b1408e745cbafbd61e646ca3bb50bca95381cc03af809dd211e79852e35",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-yiimadara/recipes/manhwaus.recipe.json",
+    "declaredDomains": [
+      "manhwaus.net",
+      "*.manhwaus.net"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "RTJ71qZoi8SF0_Eyy2v3IG1zK0otjVpYsNJVrnmPfYBtifpdpPPwxQDk9Sab3l_XP2GOOkNs3KDEOV8WZHjoAw"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "yiimadara-publisher",
+      "keyId": "yiimadara-key-1",
+      "publicKey": "Vy7WjYmIdx6DIm-RJn7bCdIeVTCtosmKo8_ASDUYevY",
+      "status": "active"
+    }
+  ]
+}

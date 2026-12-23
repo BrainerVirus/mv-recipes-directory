@@ -5,7 +5,7 @@ Public directory of MangaVerse provider families — signed recipe registries, h
 - **Directory page:** https://brainervirus.github.io/mv-recipes-directory/ (GitHub Pages, built from `directory.json` on every push to `main`)
 - **Machine-readable listing:** [`directory.json`](./directory.json)
 
-The directory ships no provider code and installs nothing itself. It lists official families (maintained by the MangaVerse owner) and community families (published by anyone, approved by the owner through a pull request). For each family it shows platform support (**Web + Desktop** or **Desktop only**), links the family's Pages page, source repository and registry JSON, and exposes per-provider **Add to desktop app** deep links — plus **Add to web app** for Web + Desktop official families.
+The directory ships no provider code and installs nothing itself. It lists the official families maintained by the MangaVerse owner. **Community submissions are closed.** For each family it shows platform support (**Web + Desktop** or **Desktop only**), links the family's Pages page, source repository and registry JSON, and exposes per-provider **Add to desktop app** deep links — plus **Add to web app** for Web + Desktop official families.
 
 ## Install a provider
 
@@ -20,12 +20,12 @@ The directory ships no provider code and installs nothing itself. It lists offic
 
 At add time the app pins the publisher key derived from the fingerprint. The fingerprint is the publisher identity for this family: the registry's signed descriptors are verified against the publisher key that the fingerprint commits to. A same-page fingerprint alone does not prove publisher identity, so always confirm it out-of-band.
 
-The directory is a curated link index, not a signature authority. Approval by merge is moderation, not endorsement of provider code. CI enforces that the fingerprint recorded in `directory.json` matches the **live** registry's `displayFingerprint` and `fingerprint` (so a pull request cannot list a family with a wrong or spoofed fingerprint), that the publisher id exists in the live registry, that the listed provider ids, versions, names, languages, content flags and install URLs match the live registry entries, and that the repository URL responds with HTTP 200.
+The directory page is a curated link index and signs nothing; the app's signed list is the [source catalogue](#source-catalogue). CI enforces that the fingerprint recorded in `directory.json` matches the **live** registry's `displayFingerprint` and `fingerprint` (so a pull request cannot list a family with a wrong or spoofed fingerprint), that the publisher id exists in the live registry, that the listed provider ids, versions, names, languages, content flags and install URLs match the live registry entries, and that the repository URL responds with HTTP 200.
 
 ### Platform support (Web vs Desktop)
 
-- **Desktop app (Electron):** Runs every official and community family directly from the user's own IP with full header/Referer support and no account required (signing in only adds optional sync).
-- **Web app (invite-only PWA):** Routes **only reviewed, owner-signed official families that pass Cloudflare Worker egress** (`manhwaus`, `asurascans`, `apollcomics`, `mangagoku`) plus MangaDex through the shared Cloudflare gateway. Datacenter-blocked sources (such as `remanga`, blocked by DDoS-Guard from both Cloudflare Workers and Vercel) and all **community families** never use the gateway and stay **Desktop only**.
+- **Desktop app (Electron):** Runs every family directly from the user's own IP with full header/Referer support and no account required (signing in only adds optional sync).
+- **Web app (invite-only PWA):** Routes **only reviewed, owner-signed official families that pass Cloudflare Worker egress** (`manhwaus`, `asurascans`, `apollcomics`, `mangagoku`) plus MangaDex through the shared Cloudflare gateway. Datacenter-blocked sources (such as `remanga`, blocked by DDoS-Guard from both Cloudflare Workers and Vercel) never use the gateway and stay **Desktop only**.
 
 ## Official families
 
@@ -43,34 +43,74 @@ The directory is a curated link index, not a signature authority. Approval by me
 | --- | --- | --- | --- |
 | MangaVerse family recipe repo template | Starting point for publishing a family registry: static Pages, signing workflow, add-to-MangaVerse page. Not an installable provider. | `DPHZ _NmI M9c9 RKZ3 KqTQ AA` | [Pages](https://brainervirus.github.io/mangaverse-recipes-template/) · [Repo](https://github.com/BrainerVirus/mangaverse-recipes-template) · [Registry](https://brainervirus.github.io/mangaverse-recipes-template/index.json) |
 
-## Submit a community provider
+## Source catalogue
 
-Anyone can add their own provider family. The owner approves an entry by merging the pull request; merging to `main` rebuilds and deploys the directory page.
+The MangaVerse app shows its sources from one signed catalogue per channel, `stable` and `nightly`. This repository builds, signs and publishes both. The format is described in [`docs/source-catalog.md`](https://github.com/BrainerVirus/mangaverse/blob/main/docs/source-catalog.md) of the app.
 
-1. **Publish your family registry.** Use the [family recipe repo template](https://github.com/BrainerVirus/mangaverse-recipes-template) to host signed recipes on GitHub Pages, with a live `index.json` at `https://<owner>.github.io/<repo>/index.json` and the matching add-page at `https://<owner>.github.io/<repo>/`.
-2. **Fork this repository** and create a branch.
-3. **Add one entry to `directory.json`** with `"official": false` and `"platforms": ["desktop"]`, pointing at your repo, Pages URL and registry index URL. Copy `fingerprint` (the grouped display fingerprint) and `fingerprintFull` (the full `fingerprint`) **exactly** from your live `index.json` / family page. Set `publisher` to the `publisherId` from your registry's `publisherKeys`, and list each provider with its `id`, `name`, `version`, `languages`, `contentFlags` and `installUrl` exactly as published in your live registry.
-4. **Validate locally:** `node --test scripts/validate.test.mjs && node scripts/validate.mjs` (Node 20+, no dependencies). It runs schema tests and fetches every entry's live registry and repository.
-5. **Open a pull request** and fill in the PR template.
-6. **CI validates automatically.** A red check means a bad or stale entry — for example a fingerprint, publisher, provider version or repo link that does not match the live registry. Fix the entry and push again.
-7. **The owner reviews and merges** to approve. The merge to `main` runs validation again and deploys the updated Pages site with your family in the **Community** section.
+Each `sources/<id>.json` holds the texts, the colours and, per channel, what is published:
 
-Rules:
+| Field | Meaning |
+| --- | --- |
+| `channels.<channel>.status` | `available` or `draft`. A draft can only be in `nightly`; leave a channel out to hide the source there. |
+| `channels.<channel>.release` | The version offered. It must be saved in `releases/<id>/`. |
+| `channels.<channel>.webReleases` | Versions approved for the web app, the older ones still in use included. Empty means desktop only. |
+| `gateway.<version>` | The gateway policy of that version: its `revision`, `version` and `digest`. |
 
-- One family per pull request; do not edit official entries or another family's entry.
-- The fingerprint must match the live registry exactly; it cannot be typed independently of the publisher key.
-- Content flags must be honest and match the live registry.
-- You must be the publisher or have the publisher's permission to list the family.
-- Keep the entry in sync with your registry: if you publish a new provider version, language or content flag, update `directory.json` in a follow-up pull request. CI fails on drift.
+### Add a source or a new version
 
-Full schema, example entry and validation details are in [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+1. Publish it in its family repository.
+2. For a new source, write `sources/<id>.json` and add it to the options in `pause.yml` and to `directory.json`.
+3. Run `node scripts/accept-release.mjs <id>`. It checks the live bundle and saves the signed descriptor in `releases/`.
+4. Set the version under `channels.nightly`, open a pull request and merge it.
+5. Run **Publish catalogue** for `nightly` and try it in the nightly app.
+6. Do the same with `channels.stable`.
+
+A web release must be in the gateway policy of that channel first. Publishing stops if it is not.
+
+### Publish
+
+Run [**Publish catalogue**](../../actions/workflows/publish.yml) and choose the channel. It only checks unless you untick the dry run. `stable` then waits for the owner's approval; the summary of the run shows what will be published.
+
+A run is refused when `main` moved after it started, or when a newer catalogue was published while it waited. Start a new run; do not use **Re-run all jobs**, which keeps the old commit.
+
+### Pause a source
+
+Run [**Pause a source**](../../actions/workflows/pause.yml). It works from a phone. The app stops new requests to that source and shows the reason; saved chapters stay readable. `resume` undoes it.
+
+- It publishes everything `main` lists for that channel, so `main` must only hold what is ready for it.
+- A pause is saved in the `catalog-state` branch before the approval. If you reject the approval, the next publish still includes the pause; run `resume` to drop it.
+- It does not contact the family sites or the gateway, so it works while they are down. The gateway's own `disabled-providers` switch works without any publish.
+
+### Revoke
+
+Add key ids or recipe digests to `revocations.json`, at most 128 of each. Never remove an entry: that lifts the revocation. A source whose listed release is revoked must be moved to another release or taken out in the same pull request, or the build stops.
+
+### Settings
+
+| Where | Name | Value |
+| --- | --- | --- |
+| Environments `production` (stable) and `nightly` | `CATALOG_SIGNING_KEY` | The active key of that channel, stored by `pnpm catalog:setup-keys` in the app repository |
+| | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | The project that serves that channel. **Leave both unset in `nightly`** until nightly has its own project. |
+| Repository variables | `GATEWAY_URL_STABLE`, `GATEWAY_URL_NIGHTLY` | The gateway of that channel |
+| | `STABLE_SUPABASE_URL` | The address of the stable project. It is not a secret. |
+
+- Both environments accept only `main`, and `production` needs the owner's approval.
+- `main` must be protected: require a pull request, no force pushes, no deletion. Otherwise anyone who can push could sign for nightly, which has no approval.
+- Nightly shares the stable Supabase project today, and `nightly` has no approval. With that project's service key there, any run on `main` could change stable data without the owner. The upload also refuses a nightly address equal to `STABLE_SUPABASE_URL`, but that does not protect a stored key.
+- `catalog-state` holds the pauses. Create it once, before the first publish, from a clone of this repository: `node scripts/pause-state.mjs init`. Then block its deletion and force pushes with a ruleset, but do not require pull requests: the pause workflow pushes to it. While it is missing, publishing and pausing stop. If it is ever deleted, restore its last commit; `init` would lift every pause.
+- Never store any of these secrets for the whole repository.
+- Signing keys are never in this repository. `catalog-keys.json` has the public halves, so a run stops when the stored key is another one.
 
 ## Repository layout
 
-- `directory.json` — source of truth: one array entry per family.
-- `index.html` — static directory page; builds the Official / Community / Tools sections from `directory.json` in the browser.
+- `directory.json` — one array entry per family, for the directory page. Tests keep it in step with `sources/`.
+- `sources/`, `releases/`, `revocations.json`, `catalog-keys.json` — what the source catalogue is built from.
+- `scripts/build-catalog.mjs`, `scripts/check-with-app.mjs` — build the unsigned catalogue and run it through the app's own verifier. No secrets.
+- `scripts/publish-catalog.mjs` — signs and uploads it.
+- `scripts/check-current-main.mjs` — stops a publish or pause that is not on the current `main`.
+- `scripts/pause-state.mjs`, `scripts/accept-release.mjs` — paused sources and accepted releases.
+- `index.html` — static directory page; builds its sections from `directory.json` in the browser.
 - `scripts/validate.mjs` — Node-stdlib-only validator run by CI on every pull request and on `main`.
-- `scripts/validate.test.mjs` — `node:test` unit tests for `directory.json` schema and platform rules.
-- `.github/workflows/ci.yml` — pull requests run validation; pushes to `main` validate, build the Pages artifact from `directory.json` and deploy it with `actions/deploy-pages`.
-- `CONTRIBUTING.md` — submission guide and entry schema.
-- `.github/PULL_REQUEST_TEMPLATE.md` — submitter checklist.
+- `scripts/*.test.mjs` — `node:test` tests. Run them with `node --test 'scripts/*.test.mjs'`; there is nothing to install.
+- `.github/workflows/ci.yml` — tests, validates `directory.json` and checks both catalogues on every pull request; pushes to `main` also deploy the directory page.
+- `.github/workflows/publish.yml`, `.github/workflows/pause.yml` — run by hand.

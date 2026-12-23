@@ -1,0 +1,49 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "asura-family",
+    "publisherId": "brainervirus",
+    "providerId": "asurascans",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "asura-key-1",
+    "digest": "8b913e20d72f9c66896236fe692c8e831f19e5c6eae7ba3e4f9d5a49005e4a40",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-asura/recipes/asurascans.recipe.json",
+    "declaredDomains": [
+      "asurascans.com",
+      "api.asurascans.com",
+      "cdn.asurascans.com"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": false,
+      "suggestive": false,
+      "violence": true
+    },
+    "signature": "3pEsyhQCRpL0hwnP-MFC_NDvFuKVyk58J5iz-OqIabSUzgfMqAXacXQ6U6RAiIPbEnXRTWAqwqo-_mS1XV95DQ"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "asura-key-1",
+      "publicKey": "IL917j1mzwEIWc7tNKz-59dCN2CFcpAAhvLMW3npde8",
+      "status": "active"
+    }
+  ]
+}
