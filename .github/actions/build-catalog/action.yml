@@ -13,6 +13,9 @@ inputs:
   offline:
     description: "'true' skips the family sites"
     default: "false"
+  publishing:
+    description: "'false' only checks: any commit will do, and the pause branch may be missing"
+    default: "true"
 outputs:
   digest:
     description: SHA-256 of the unsigned document
@@ -32,12 +35,19 @@ runs:
         OUT: ${{ inputs.out }}
         GATEWAY: ${{ inputs.gateway }}
         OFFLINE: ${{ inputs.offline }}
-      # The revision is the start time, taken before the pauses are read: a run that missed a
-      # pause always has a lower revision than the run that published it, and is refused.
+        PUBLISHING: ${{ inputs.publishing }}
+      # The revision is the start time, taken before main and the pauses are read: a run that
+      # missed a change always has a lower revision than the run that published it, and is refused.
       run: |
         set -euo pipefail
         started_at="$(date +%s)000"
-        node scripts/pause-state.mjs read --out "$RUNNER_TEMP/pauses.json"
+        read_args=(--out "$RUNNER_TEMP/pauses.json")
+        if [ "$PUBLISHING" = false ]; then
+          read_args+=(--allow-missing)
+        else
+          node scripts/check-current-main.mjs
+        fi
+        node scripts/pause-state.mjs read "${read_args[@]}"
         args=(--channel "$CHANNEL" --out "$OUT" --started-at "$started_at" --pauses "$RUNNER_TEMP/pauses.json")
         if [ -n "$GATEWAY" ]; then args+=(--gateway "$GATEWAY"); fi
         if [ "$OFFLINE" = true ]; then args+=(--offline); fi

@@ -3,7 +3,8 @@
 //
 //   node scripts/publish-catalog.mjs --channel nightly --file catalog.json --digest <sha256>
 //
-// Environment: CATALOG_SIGNING_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY.
+// Environment: CATALOG_SIGNING_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, and the public
+// STABLE_SUPABASE_URL, which keeps nightly away from the stable project.
 import { createPrivateKey } from "node:crypto";
 import { readFileSync, realpathSync } from "node:fs";
 import { join } from "node:path";
@@ -22,7 +23,12 @@ import {
   sha256,
 } from "./lib/catalog.mjs";
 
-const SECRETS = ["CATALOG_SIGNING_KEY", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY"];
+const REQUIRED = [
+  "CATALOG_SIGNING_KEY",
+  "SUPABASE_URL",
+  "SUPABASE_SERVICE_ROLE_KEY",
+  "STABLE_SUPABASE_URL",
+];
 
 function readSigningKey(pem) {
   try {
@@ -50,6 +56,20 @@ function seal(text, { channel, digest, key, pem }) {
     throw new CatalogError("the new signature does not verify");
   }
   return { envelope, revision: document.revision };
+}
+
+function checkProject(channel, env) {
+  const [host, stableHost] = ["SUPABASE_URL", "STABLE_SUPABASE_URL"].map((name) => {
+    const url = URL.canParse(env[name]) ? new URL(env[name]) : null;
+    if (url?.protocol !== "https:") throw new CatalogError(`${name} must be an https address`);
+    return url.host;
+  });
+  if (channel === "stable" && host !== stableHost) {
+    throw new CatalogError("SUPABASE_URL is not the stable project in STABLE_SUPABASE_URL");
+  }
+  if (channel !== "stable" && host === stableHost) {
+    throw new CatalogError("nightly needs its own Supabase project; this is the stable one");
+  }
 }
 
 async function upload({ envelope, revision }, { channel, url, serviceKey, fetchImpl }) {
@@ -85,11 +105,9 @@ async function upload({ envelope, revision }, { channel, url, serviceKey, fetchI
 
 export async function publish({ channel, text, digest, keys, env, fetchImpl }) {
   if (!CHANNELS.includes(channel)) throw new CatalogError("channel must be stable or nightly");
-  const missing = SECRETS.filter((name) => !env[name]);
+  const missing = REQUIRED.filter((name) => !env[name]);
   if (missing.length > 0) throw new CatalogError(`missing in this environment: ${missing.join(", ")}`);
-  if (!URL.canParse(env.SUPABASE_URL) || new URL(env.SUPABASE_URL).protocol !== "https:") {
-    throw new CatalogError("SUPABASE_URL must be an https address");
-  }
+  checkProject(channel, env);
   const sealed = seal(text, { channel, digest, key: keys[channel], pem: env.CATALOG_SIGNING_KEY });
   await upload(sealed, {
     channel,

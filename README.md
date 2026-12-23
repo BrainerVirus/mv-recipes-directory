@@ -71,7 +71,7 @@ A web release must be in the gateway policy of that channel first. Publishing st
 
 Run [**Publish catalogue**](../../actions/workflows/publish.yml) and choose the channel. It only checks unless you untick the dry run. `stable` then waits for the owner's approval; the summary of the run shows what will be published.
 
-If a newer catalogue was published while a run waited, that run is refused. Start a new one.
+A run is refused when `main` moved after it started, or when a newer catalogue was published while it waited. Start a new run; do not use **Re-run all jobs**, which keeps the old commit.
 
 ### Pause a source
 
@@ -90,11 +90,14 @@ Add key ids or recipe digests to `revocations.json`, at most 128 of each. Never 
 | Where | Name | Value |
 | --- | --- | --- |
 | Environments `production` (stable) and `nightly` | `CATALOG_SIGNING_KEY` | The active key of that channel, stored by `pnpm catalog:setup-keys` in the app repository |
-| | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | The project that serves that channel |
+| | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | The project that serves that channel. **Leave both unset in `nightly`** until nightly has its own project. |
 | Repository variables | `GATEWAY_URL_STABLE`, `GATEWAY_URL_NIGHTLY` | The gateway of that channel |
+| | `STABLE_SUPABASE_URL` | The address of the stable project. It is not a secret. |
 
 - Both environments accept only `main`, and `production` needs the owner's approval.
 - `main` must be protected: require a pull request, no force pushes, no deletion. Otherwise anyone who can push could sign for nightly, which has no approval.
+- Nightly shares the stable Supabase project today, and `nightly` has no approval. With that project's service key there, any run on `main` could change stable data without the owner. The upload also refuses a nightly address equal to `STABLE_SUPABASE_URL`, but that does not protect a stored key.
+- `catalog-state` holds the pauses. Create it once, before the first publish, from a clone of this repository: `node scripts/pause-state.mjs init`. Then block its deletion and force pushes with a ruleset, but do not require pull requests: the pause workflow pushes to it. While it is missing, publishing and pausing stop. If it is ever deleted, restore its last commit; `init` would lift every pause.
 - Never store any of these secrets for the whole repository.
 - Signing keys are never in this repository. `catalog-keys.json` has the public halves, so a run stops when the stored key is another one.
 
@@ -104,6 +107,7 @@ Add key ids or recipe digests to `revocations.json`, at most 128 of each. Never 
 - `sources/`, `releases/`, `revocations.json`, `catalog-keys.json` — what the source catalogue is built from.
 - `scripts/build-catalog.mjs`, `scripts/check-with-app.mjs` — build the unsigned catalogue and run it through the app's own verifier. No secrets.
 - `scripts/publish-catalog.mjs` — signs and uploads it.
+- `scripts/check-current-main.mjs` — stops a publish or pause that is not on the current `main`.
 - `scripts/pause-state.mjs`, `scripts/accept-release.mjs` — paused sources and accepted releases.
 - `index.html` — static directory page; builds its sections from `directory.json` in the browser.
 - `scripts/validate.mjs` — Node-stdlib-only validator run by CI on every pull request and on `main`.

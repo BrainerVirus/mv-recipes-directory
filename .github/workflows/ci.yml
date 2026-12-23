@@ -43,6 +43,7 @@ jobs:
         with:
           channel: ${{ matrix.channel }}
           out: catalog.json
+          publishing: "false"
 
   build:
     name: Build Pages artifact

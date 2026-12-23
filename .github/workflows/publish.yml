@@ -46,6 +46,7 @@ jobs:
           channel: ${{ inputs.channel }}
           out: catalog.json
           gateway: ${{ env.GATEWAY }}
+          publishing: ${{ !inputs.dry_run }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: catalog
@@ -74,11 +75,15 @@ jobs:
         with:
           name: catalog
           path: built
+      # Again, because the approval can take days and main may have moved.
+      - name: Require the current main
+        run: node scripts/check-current-main.mjs
       - name: Sign and upload
         env:
           CHANNEL: ${{ inputs.channel }}
           DIGEST: ${{ needs.build.outputs.digest }}
           CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          STABLE_SUPABASE_URL: ${{ vars.STABLE_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: node scripts/publish-catalog.mjs --channel "$CHANNEL" --file built/catalog.json --digest "$DIGEST"

@@ -20,7 +20,8 @@ import {
   sha256,
 } from "./lib/catalog.mjs";
 import { checkGateway, checkLive } from "./lib/live.mjs";
-import { changePauses, readPauses, savePauses } from "./pause-state.mjs";
+import { checkCurrentMain } from "./check-current-main.mjs";
+import { changePauses, initPauses, readPauses, savePauses } from "./pause-state.mjs";
 import { publish } from "./publish-catalog.mjs";
 
 const NOW = Date.UTC(2027, 0, 4, 10);
@@ -235,8 +236,9 @@ test("a pause needs a listed source and a reason the app can show", () => {
   assert.throws(() => change({ action: "resume" }), /is not paused/);
 });
 
-test("pauses are kept on their own branch until the source is resumed", () => {
-  const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+const git = (cwd, ...args) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
+
+function cloneWithOrigin() {
   const origin = mkdtempSync(join(scratch, "origin-"));
   const clone = mkdtempSync(join(scratch, "clone-"));
   git(origin, "init", "--quiet", "--bare");
@@ -244,18 +246,67 @@ test("pauses are kept on their own branch until the source is resumed", () => {
   git(clone, "remote", "add", "origin", origin);
   git(clone, "config", "user.name", "Test");
   git(clone, "config", "user.email", "test@example.test");
-  assert.deepEqual(readPauses(clone), { parent: null, pauses: NO_PAUSES });
+  return { origin, clone };
+}
 
+test("a missing pause branch stops everything but a check, until it is created by hand", () => {
+  const { origin, clone } = cloneWithOrigin();
+  assert.throws(() => readPauses(clone), /catalog-state branch is missing/);
+  assert.throws(() => savePauses(clone, PAUSE, readSources()), /catalog-state branch is missing/);
+  assert.equal(git(origin, "branch", "--list"), "");
+  assert.deepEqual(readPauses(clone, { allowMissing: true }), { parent: null, pauses: NO_PAUSES });
+
+  initPauses(clone);
+  assert.deepEqual(readPauses(clone).pauses, NO_PAUSES);
+  savePauses(clone, PAUSE, readSources());
+  assert.throws(() => initPauses(clone), /already exists/);
+  assert.deepEqual(readPauses(clone).pauses.stable, { asurascans: REASON });
+});
+
+test("pauses are kept on their own branch until the source is resumed", () => {
+  const { origin, clone } = cloneWithOrigin();
+  initPauses(clone);
   savePauses(clone, PAUSE, readSources());
   savePauses(clone, { ...PAUSE, source: "remanga" }, readSources());
   assert.deepEqual(Object.keys(readPauses(clone).pauses.stable), ["asurascans", "remanga"]);
   savePauses(clone, { ...PAUSE, action: "resume" }, readSources());
   assert.deepEqual(readPauses(clone).pauses, { stable: { remanga: REASON }, nightly: {} });
-  assert.equal(git(origin, "rev-list", "--count", "catalog-state"), "3");
+  assert.equal(git(origin, "rev-list", "--count", "catalog-state"), "4");
 
   // Unreachable is not the same as "nothing is paused".
   git(clone, "remote", "set-url", "origin", join(scratch, "gone"));
-  assert.throws(() => readPauses(clone));
+  assert.throws(() => readPauses(clone, { allowMissing: true }));
+});
+
+test("only the current tip of main can be published", () => {
+  const { clone } = cloneWithOrigin();
+  const commit = () => {
+    git(clone, "commit", "--quiet", "--allow-empty", "-m", "change");
+    git(clone, "push", "--quiet", "origin", "HEAD:refs/heads/main");
+    return git(clone, "rev-parse", "HEAD");
+  };
+  assert.throws(() => checkCurrentMain(clone, "0".repeat(40)), /no main branch/);
+  const old = commit();
+  checkCurrentMain(clone, old);
+  const tip = commit();
+  checkCurrentMain(clone, tip);
+  assert.throws(() => checkCurrentMain(clone, old), /start a new run/);
+  assert.throws(() => checkCurrentMain(clone, undefined), /GITHUB_SHA/);
+});
+
+test("the workflows check the tip of main before they build, save a pause or sign", () => {
+  const read = (path) => readFileSync(join(ROOT, ".github", path), "utf8");
+  const inOrder = (text, ...parts) => {
+    const at = parts.map((part) => text.indexOf(part));
+    assert.ok(!at.includes(-1) && at.every((spot, i) => i === 0 || spot > at[i - 1]), parts.join(" > "));
+  };
+  const check = "node scripts/check-current-main.mjs";
+  inOrder(read("actions/build-catalog/action.yml"), "started_at=", check, "pause-state.mjs read");
+  for (const name of ["publish", "pause"]) {
+    const signing = read(`workflows/${name}.yml`).split("\n  publish:\n")[1];
+    inOrder(signing, check, "secrets.CATALOG_SIGNING_KEY");
+  }
+  inOrder(read("workflows/pause.yml"), check, "pause-state.mjs set");
 });
 
 test("the pause form offers every source", () => {
@@ -268,11 +319,16 @@ test("the pause form offers every source", () => {
 
 const signer = generateKeyPairSync("ed25519");
 const PEM = signer.privateKey.export({ type: "pkcs8", format: "pem" });
-const KEYS = { stable: { keyId: "mangaverse-catalog-v1", publicKey: rawPublicKey(signer.publicKey) } };
+const PUBLIC_KEY = rawPublicKey(signer.publicKey);
+const KEYS = {
+  stable: { keyId: "mangaverse-catalog-v1", publicKey: PUBLIC_KEY },
+  nightly: { keyId: readJson(join(ROOT, "catalog-keys.json")).nightly.keyId, publicKey: PUBLIC_KEY },
+};
 const ENV = {
   CATALOG_SIGNING_KEY: PEM,
   SUPABASE_URL: "https://project.example.test",
   SUPABASE_SERVICE_ROLE_KEY: "service-secret",
+  STABLE_SUPABASE_URL: "https://project.example.test",
 };
 
 async function runPublish(overrides = {}) {
@@ -319,6 +375,9 @@ test("nothing is uploaded when anything is off", async () => {
     [{ env: { ...ENV, CATALOG_SIGNING_KEY: "nope" } }, /not a private key/],
     [{ env: { ...ENV, SUPABASE_URL: "http://project.example.test" } }, /https/],
     [{ env: { ...ENV, SUPABASE_SERVICE_ROLE_KEY: "" } }, /missing.*SUPABASE_SERVICE_ROLE_KEY/],
+    [{ env: { ...ENV, STABLE_SUPABASE_URL: "" } }, /missing.*STABLE_SUPABASE_URL/],
+    [{ env: { ...ENV, STABLE_SUPABASE_URL: "nope" } }, /STABLE_SUPABASE_URL must be an https/],
+    [{ env: { ...ENV, STABLE_SUPABASE_URL: "https://other.example.test" } }, /not the stable project/],
     [{ channel: "beta" }, /channel must be/],
   ];
   for (const [overrides, message] of cases) {
@@ -326,6 +385,20 @@ test("nothing is uploaded when anything is off", async () => {
     assert.match(result.message, message);
     assert.equal(requests.length, 0);
   }
+});
+
+test("nightly never uploads to the stable project", async () => {
+  const text = canonicalText(build({ channel: "nightly" }));
+  const nightly = { channel: "nightly", text, digest: sha256(text) };
+  const run = (env) => runPublish({ ...nightly, env: { ...ENV, ...env } });
+  for (const SUPABASE_URL of [ENV.SUPABASE_URL, "https://PROJECT.example.test:443/"]) {
+    const { result, requests } = await run({ SUPABASE_URL });
+    assert.match(result.message, /nightly needs its own Supabase project/);
+    assert.equal(requests.length, 0);
+  }
+  const own = await run({ SUPABASE_URL: "https://nightly.example.test" });
+  assert.equal(own.result, NOW / 1000);
+  assert.equal(own.requests.length, 1);
 });
 
 test("a failed upload says why and shows no secret", async () => {
