@@ -1,0 +1,39 @@
+{
+  "id": "remanga",
+  "name": "Remanga",
+  "kind": "manga",
+  "pitch": {
+    "en": "Manga and manhwa in Russian",
+    "es": "Manga y manhwa en ruso"
+  },
+  "description": {
+    "en": "Comics in Russian from Remanga. Some series are for adults only.\nOnly for the desktop app, because the site blocks the web version.",
+    "es": "Cómics en ruso de Remanga. Algunas series son solo para adultos.\nSolo para la app de escritorio, porque el sitio bloquea la versión web."
+  },
+  "releaseNotes": {
+    "en": "First version.",
+    "es": "Primera versión."
+  },
+  "palette": {
+    "sky": "#0c2a26",
+    "glow": "#3ddbb5",
+    "light": "#d8fff5",
+    "mid": "#1f7564",
+    "ink": "#061512"
+  },
+  "publishedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "bundleUrl": "https://brainervirus.github.io/mv-recipes-remanga/signed/remanga.json",
+  "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.0.0",
+      "webReleases": []
+    },
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0",
+      "webReleases": []
+    }
+  }
+}

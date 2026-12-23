@@ -1,0 +1,113 @@
+name: Pause a source
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [pause, resume]
+        default: pause
+      source:
+        type: choice
+        options: [apollcomics, asurascans, mangagoku, manhwaus, remanga]
+      channel:
+        type: choice
+        options: [stable, nightly]
+        default: stable
+      reason_es:
+        description: Reason shown in the app, in Spanish
+        type: string
+        default: El sitio no funciona bien. Lo estamos revisando.
+      reason_en:
+        description: Reason shown in the app, in English
+        type: string
+        default: The site is not working well. We are looking into it.
+
+permissions: {}
+
+run-name: ${{ inputs.action }} ${{ inputs.source }} on ${{ inputs.channel }}
+
+# Publishes everything `main` lists for the channel, plus the new pause.
+jobs:
+  record:
+    name: Record the pause
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    # Writes the catalog-state branch. `main` only accepts pull requests.
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Update pauses.json on catalog-state
+        env:
+          ACTION: ${{ inputs.action }}
+          SOURCE: ${{ inputs.source }}
+          CHANNEL: ${{ inputs.channel }}
+          REASON_EN: ${{ inputs.reason_en }}
+          REASON_ES: ${{ inputs.reason_es }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: node scripts/pause-state.mjs set
+
+  build:
+    name: Build and check
+    needs: record
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      digest: ${{ steps.catalog.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - id: catalog
+        uses: ./.github/actions/build-catalog
+        with:
+          channel: ${{ inputs.channel }}
+          out: catalog.json
+          # Pausing must work while a family site or the gateway is down.
+          offline: "true"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: catalog
+          path: catalog.json
+          if-no-files-found: error
+
+  publish:
+    name: Sign and publish
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    # `production` waits for the owner's approval. Each environment holds its own signing key.
+    environment: ${{ inputs.channel == 'stable' && 'production' || 'nightly' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: catalog
+          path: built
+      - name: Sign and upload
+        env:
+          CHANNEL: ${{ inputs.channel }}
+          DIGEST: ${{ needs.build.outputs.digest }}
+          CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: node scripts/publish-catalog.mjs --channel "$CHANNEL" --file built/catalog.json --digest "$DIGEST"

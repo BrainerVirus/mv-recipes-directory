@@ -1,0 +1,50 @@
+{
+  "id": "manhwaus",
+  "name": "Manhwaus",
+  "kind": "manhwa",
+  "pitch": {
+    "en": "Manhwa for adults in English",
+    "es": "Manhwa para adultos en inglés"
+  },
+  "description": {
+    "en": "Korean comics in English from Manhwaus. Many series are for adults only.\nSearch, latest and popular lists, and full chapters.",
+    "es": "Cómics coreanos en inglés de Manhwaus. Muchas series son solo para adultos.\nBúsqueda, novedades, populares y capítulos completos."
+  },
+  "releaseNotes": {
+    "en": "First version.",
+    "es": "Primera versión."
+  },
+  "palette": {
+    "sky": "#2b1020",
+    "glow": "#ff5c8a",
+    "light": "#ffdce7",
+    "mid": "#8a2f4f",
+    "ink": "#16070f"
+  },
+  "publishedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-20T00:00:00Z",
+  "bundleUrl": "https://brainervirus.github.io/mv-recipes-yiimadara/signed/manhwaus.json",
+  "gateway": {
+    "1.0.0": {
+      "revision": 1,
+      "version": "1.0.0",
+      "digest": "c1efd46b6559fa6af09298cb4211bb1247a2060406c0b0f0898e02669f2b897c"
+    }
+  },
+  "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.0.0",
+      "webReleases": [
+        "1.0.0"
+      ]
+    },
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0",
+      "webReleases": [
+        "1.0.0"
+      ]
+    }
+  }
+}

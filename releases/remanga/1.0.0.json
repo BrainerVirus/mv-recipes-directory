@@ -1,0 +1,50 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "remanga-family",
+    "publisherId": "brainervirus",
+    "providerId": "remanga",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "remanga-key-1",
+    "digest": "3bb93c295cd7467f1b108606d6f12a9ef9c5d90e7c6d0b690f8c1d2a62546dbe",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-remanga/recipes/remanga.recipe.json",
+    "declaredDomains": [
+      "api.remanga.org",
+      "remanga.org",
+      "*.reimg.org",
+      "*.reimg2.org"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "ru"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "kAbCUo8bd0QVOf0g8Yiy5UMkB-Q3zcqcjVkp2FbMoeOQPwZ2mNkNPE4TDOyp1hfdy9wsVkyiM6G2ACrj6IA2AA"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "remanga-key-1",
+      "publicKey": "Ecqktk8WfXU5QwWrBOKkTmFH8JRaYXG7gMnlygrimds",
+      "status": "active"
+    }
+  ]
+}

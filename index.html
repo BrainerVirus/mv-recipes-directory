@@ -94,10 +94,9 @@
 <main>
   <strong>MangaVerse extension directory</strong>
   <h1>Providers</h1>
-  <p class="lede">Each family below publishes a signed registry on GitHub Pages. Compare the fingerprint with the publisher through a separate channel before installing. The app shows a review screen (domains, permissions, languages, content flags) before anything installs. Official families marked Web + Desktop work in both apps; Desktop only and community families run in the Electron desktop app.</p>
+  <p class="lede">Each family below publishes a signed registry on GitHub Pages. Compare the fingerprint with the publisher through a separate channel before installing. The app shows a review screen (domains, permissions, languages, content flags) before anything installs. Families marked Web + Desktop work in both apps; Desktop only families run in the Electron desktop app.</p>
   <p class="links-line">
     <a href="https://github.com/BrainerVirus/mv-recipes-directory#readme">README</a> ·
-    <a href="https://github.com/BrainerVirus/mv-recipes-directory/blob/main/CONTRIBUTING.md">Submit your provider</a> ·
     <a href="directory.json">directory.json</a>
   </p>
   <div id="directory" aria-live="polite">Loading directory…</div>
@@ -111,12 +110,6 @@
       intro: 'Families maintained by the MangaVerse owner.',
       match: (entry) => entry.official === true && entry.kind !== 'template',
       empty: '',
-    },
-    {
-      title: 'Community',
-      intro: 'Families published by community authors. The owner approves an entry by merging its pull request; CI checks the fingerprint against the live registry before merge.',
-      match: (entry) => entry.official === false && entry.kind !== 'template',
-      empty: 'No community families are listed yet. Submit yours with a pull request.',
     },
     {
       title: 'Tools',

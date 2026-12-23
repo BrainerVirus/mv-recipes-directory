@@ -1,0 +1,10 @@
+{
+  "stable": {
+    "keyId": "mangaverse-catalog-v1",
+    "publicKey": "h4NkVbDN-VLqucwhnM42SL-GMkXL-bqqV84M1PKp6Jc"
+  },
+  "nightly": {
+    "keyId": "mangaverse-catalog-nightly-v1",
+    "publicKey": "PgdXCloJAkB03iFke1Lnb6M2sGE39Ztt9gAvi6GE4Po"
+  }
+}
