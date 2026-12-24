@@ -90,13 +90,13 @@ Add key ids or recipe digests to `revocations.json`, at most 128 of each. Never 
 | Where | Name | Value |
 | --- | --- | --- |
 | Environments `production` (stable) and `nightly` | `CATALOG_SIGNING_KEY` | The active key of that channel, stored by `pnpm catalog:setup-keys` in the app repository |
-| | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | The project that serves that channel. **Leave both unset in `nightly`** until nightly has its own project. |
+| | `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY` | The project that serves that channel. Each environment has its own project; never put the stable one's in `nightly`. |
 | Repository variables | `GATEWAY_URL_STABLE`, `GATEWAY_URL_NIGHTLY` | The gateway of that channel |
 | | `STABLE_SUPABASE_URL` | The address of the stable project. It is not a secret. |
 
 - Both environments accept only `main`, and `production` needs the owner's approval.
 - `main` must be protected: require a pull request, no force pushes, no deletion. Otherwise anyone who can push could sign for nightly, which has no approval.
-- Nightly shares the stable Supabase project today, and `nightly` has no approval. With that project's service key there, any run on `main` could change stable data without the owner. The upload also refuses a nightly address equal to `STABLE_SUPABASE_URL`, but that does not protect a stored key.
+- `nightly` has no approval, so any run on `main` can use its secrets. With the stable project's service key there, a run could change stable data without the owner. The upload also refuses a nightly address equal to `STABLE_SUPABASE_URL`, but that does not protect a stored key.
 - `catalog-state` holds the pauses. Create it once, before the first publish, from a clone of this repository: `node scripts/pause-state.mjs init`. Then block its deletion and force pushes with a ruleset, but do not require pull requests: the pause workflow pushes to it. While it is missing, publishing and pausing stop. If it is ever deleted, restore its last commit; `init` would lift every pause.
 - Never store any of these secrets for the whole repository.
 - Signing keys are never in this repository. `catalog-keys.json` has the public halves, so a run stops when the stored key is another one.
