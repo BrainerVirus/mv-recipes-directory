@@ -11,8 +11,8 @@
     "es": "Cómics coreanos en inglés de Asura Scans, sobre todo series de acción y fantasía.\nBúsqueda, novedades, populares y capítulos completos."
   },
   "releaseNotes": {
-    "en": "First version.",
-    "es": "Primera versión."
+    "en": "Uses the JSON API for title details and chapter pages so chapters open reliably.",
+    "es": "Usa la API JSON para los detalles y páginas de los capítulos para abrirlos sin fallos."
   },
   "palette": {
     "sky": "#1b1430",
@@ -22,13 +22,18 @@
     "ink": "#0d0918"
   },
   "publishedAt": "2026-12-20T00:00:00Z",
-  "updatedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-26T00:00:00Z",
   "bundleUrl": "https://brainervirus.github.io/mv-recipes-asura/signed/asurascans.json",
   "gateway": {
     "1.0.0": {
       "revision": 1,
       "version": "1.0.0",
       "digest": "cdfb2d8c9546bf0800b42abfcea5388090601db777ae4a6d548e8051ee7ec3fc"
+    },
+    "1.1.0": {
+      "revision": 2,
+      "version": "1.1.0",
+      "digest": "99fdc8c3076db5d3517b02d272a25831a2306d4f0be6ff112831a1abe45ae0b1"
     }
   },
   "channels": {
@@ -41,9 +46,10 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.0",
+      "release": "1.1.0",
       "webReleases": [
-        "1.0.0"
+        "1.0.0",
+        "1.1.0"
       ]
     }
   }
