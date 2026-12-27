@@ -2,14 +2,14 @@
   "descriptor": {
     "formatVersion": 2,
     "descriptorType": "recipe",
-    "registryId": "mangabox-family",
+    "registryId": "mangaverse-web",
     "publisherId": "brainervirus",
     "providerId": "mangagoku",
     "version": "1.0.1",
     "revision": 2,
-    "keyId": "mangabox-key-1",
+    "keyId": "mangaverse-web-key-1",
     "digest": "6777c788d3fb8611b00966cdd00289e161416a2439630052c1eeac67609c9bbd",
-    "artifactLocator": "https://brainervirus.github.io/mv-recipes-mangabox/recipes/mangagoku.recipe.json",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/mangagoku/1.0.1.json",
     "declaredDomains": [
       "www.mangagoku.com",
       "*.2xstorage.com",
@@ -35,14 +35,14 @@
       "suggestive": true,
       "violence": true
     },
-    "signature": "UBbgwnkIKcG2VE4Q7_QMxXPexZhGVl4JpuEwdpBQBHuIQiNU_Yo7DNJJ0DBj_aXoLJsvBoRnzBaQod6ABEFGAg"
+    "signature": "LWeNnfAbrHbZtIZiFquxnWrcm0GdkJ76LcnG-hQiQ_zYzzYgZ9T4STwXy4HGwWc32XDGlztQ37GMzsX1eEOjCQ"
   },
   "publisherKeys": [
     {
       "algorithm": "Ed25519",
       "publisherId": "brainervirus",
-      "keyId": "mangabox-key-1",
-      "publicKey": "kB9sm2LENjOI-NvRdKRBAzRQSTroizMV0HqfHruOfso",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
       "status": "active"
     }
   ]

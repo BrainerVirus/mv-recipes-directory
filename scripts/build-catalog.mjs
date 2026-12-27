@@ -12,6 +12,7 @@ import {
   buildDocument,
   canonicalText,
   CatalogError,
+  channelBundleUrl,
   readJson,
   readRelease,
   readSources,
@@ -24,7 +25,9 @@ async function runChecks({ channel, offline, gateway }) {
   const checks = listed.flatMap((source) => {
     const { release, webReleases } = source.channels[channel];
     return [
-      ...(offline ? [] : [checkLive(source, readRelease(source.id, release))]),
+      ...(offline
+        ? []
+        : [checkLive(source, readRelease(source.id, release), undefined, channelBundleUrl(source, channel))]),
       ...(gateway ? webReleases.map((version) => checkGateway(source, version, gateway)) : []),
     ];
   });

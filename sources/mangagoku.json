@@ -23,7 +23,7 @@
   },
   "publishedAt": "2026-12-20T00:00:00Z",
   "updatedAt": "2026-12-21T00:00:00Z",
-  "bundleUrl": "https://brainervirus.github.io/mv-recipes-mangabox/signed/mangagoku.json",
+  "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangagoku.json",
   "gateway": {
     "1.0.1": {
       "revision": 1,
@@ -37,14 +37,16 @@
       "release": "1.0.1",
       "webReleases": [
         "1.0.1"
-      ]
+      ],
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangagoku/1.0.1.json"
     },
     "nightly": {
       "status": "available",
       "release": "1.0.1",
       "webReleases": [
         "1.0.1"
-      ]
+      ],
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangagoku/1.0.1.json"
     }
   }
 }

@@ -2,14 +2,14 @@
   "descriptor": {
     "formatVersion": 2,
     "descriptorType": "recipe",
-    "registryId": "remanga-family",
+    "registryId": "mangaverse-desktop",
     "publisherId": "brainervirus",
     "providerId": "remanga",
     "version": "1.0.0",
     "revision": 1,
-    "keyId": "remanga-key-1",
+    "keyId": "mangaverse-desktop-key-1",
     "digest": "3bb93c295cd7467f1b108606d6f12a9ef9c5d90e7c6d0b690f8c1d2a62546dbe",
-    "artifactLocator": "https://brainervirus.github.io/mv-recipes-remanga/recipes/remanga.recipe.json",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-desktop/recipes/remanga/1.0.0.json",
     "declaredDomains": [
       "api.remanga.org",
       "remanga.org",
@@ -36,14 +36,14 @@
       "suggestive": true,
       "violence": true
     },
-    "signature": "kAbCUo8bd0QVOf0g8Yiy5UMkB-Q3zcqcjVkp2FbMoeOQPwZ2mNkNPE4TDOyp1hfdy9wsVkyiM6G2ACrj6IA2AA"
+    "signature": "I8LTLjzC5EIm5jLPWTD5c9bxVe8NsGM0S1IH1zn80Tz7JLt09j2AmoK6JS7tc3_GWn9TgYVeB8Ia0Y5eoh0xBQ"
   },
   "publisherKeys": [
     {
       "algorithm": "Ed25519",
       "publisherId": "brainervirus",
-      "keyId": "remanga-key-1",
-      "publicKey": "Ecqktk8WfXU5QwWrBOKkTmFH8JRaYXG7gMnlygrimds",
+      "keyId": "mangaverse-desktop-key-1",
+      "publicKey": "JazgiLQW0yYk9TUbTfeGfW_oaIt4rUZFqcGUEB0jv2U",
       "status": "active"
     }
   ]

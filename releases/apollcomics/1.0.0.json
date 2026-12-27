@@ -2,14 +2,14 @@
   "descriptor": {
     "formatVersion": 2,
     "descriptorType": "recipe",
-    "registryId": "madara-family",
-    "publisherId": "madara-family-publisher",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
     "providerId": "apollcomics",
     "version": "1.0.0",
     "revision": 1,
-    "keyId": "madara-family-key-1",
+    "keyId": "mangaverse-web-key-1",
     "digest": "ec57fbedbc41bb89dde4502ab09e70e6bea4ed42bde81801f3aa33f184ff3b8d",
-    "artifactLocator": "https://brainervirus.github.io/mv-recipes-madara/recipes/apollcomics.recipe.json",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/apollcomics/1.0.0.json",
     "declaredDomains": [
       "apollcomics.es",
       "*.apollcomics.es",
@@ -37,14 +37,14 @@
       "suggestive": true,
       "violence": true
     },
-    "signature": "HU_rAERMgu1efdNYtODm7ZlT2FQRZ60ysbURPtvTMAQgZ69FVSMeN9ukV10kStDNb9df1Nwkhe3-Db0nyuCjAg"
+    "signature": "J_vERBNgDHaN-IPdc_KhutF7caHz_tR3scOCgPUOX-Z4KzvpKjkt8Utc6Wg36dSjWdP0c8DptGKGzHIcZoDPBw"
   },
   "publisherKeys": [
     {
       "algorithm": "Ed25519",
-      "publisherId": "madara-family-publisher",
-      "keyId": "madara-family-key-1",
-      "publicKey": "dJ9eNGjRVhxcnPH00yLLuq-kWX7mOUgr0SWJdhyKG0U",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
       "status": "active"
     }
   ]

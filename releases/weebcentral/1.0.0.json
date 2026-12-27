@@ -1,0 +1,53 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "weebcentral",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "b25d14ff4b7770efacbf430eaa17b09fadb32e5ae857687b2e96d8c20d6c9dfc",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/weebcentral/1.0.0.json",
+    "declaredDomains": [
+      "weebcentral.com",
+      "*.compsci88.com",
+      "*.planeptune.us",
+      "*.lowee.us",
+      "*.lastation.us",
+      "*.leanbox.us",
+      "*.ndadd.us"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": false,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "YobHBJjCnxRj_C-QygPhgFVU_LWbb-t21xXQfKBx9VCYhOPHbkR8MijoU-mqiK0QnanNfIVWI1ZjJkH7PeE5BQ"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 name: Publish catalogue
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - "sources/**"
+      - "releases/**"
+      - "revocations.json"
+      - "catalog-keys.json"
   workflow_dispatch:
     inputs:
       channel:
@@ -15,25 +22,28 @@ on:
 
 permissions: {}
 
-run-name: ${{ inputs.dry_run && 'Check' || 'Publish' }} ${{ inputs.channel }}
+run-name: ${{ github.event_name == 'push' && 'Publish nightly' || format('{0} {1}', inputs.dry_run && 'Check' || 'Publish', inputs.channel) }}
 
 # No concurrency group: a run waiting for approval would hold back a pause. The server refuses
 # any run that started before the last published one.
 jobs:
   build:
     name: Build and check
-    if: inputs.dry_run || github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' || inputs.dry_run || github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
       contents: read
     outputs:
       digest: ${{ steps.catalog.outputs.digest }}
+      channel: ${{ github.event_name == 'push' && 'nightly' || inputs.channel }}
     env:
-      GATEWAY: ${{ inputs.channel == 'stable' && vars.GATEWAY_URL_STABLE || inputs.channel == 'nightly' && vars.GATEWAY_URL_NIGHTLY || '' }}
+      CHANNEL: ${{ github.event_name == 'push' && 'nightly' || inputs.channel }}
+      DRY_RUN: ${{ github.event_name == 'push' && 'false' || inputs.dry_run }}
+      GATEWAY: ${{ (github.event_name == 'push' || inputs.channel == 'nightly') && vars.GATEWAY_URL_NIGHTLY || (inputs.channel == 'stable' && vars.GATEWAY_URL_STABLE) || '' }}
     steps:
       - name: Require a gateway to check against
-        if: env.GATEWAY == '' && !inputs.dry_run
+        if: env.GATEWAY == '' && env.DRY_RUN != 'true'
         run: |
           echo "::error::Set the repository variable GATEWAY_URL_STABLE or GATEWAY_URL_NIGHTLY."
           exit 1
@@ -43,10 +53,10 @@ jobs:
       - id: catalog
         uses: ./.github/actions/build-catalog
         with:
-          channel: ${{ inputs.channel }}
+          channel: ${{ env.CHANNEL }}
           out: catalog.json
           gateway: ${{ env.GATEWAY }}
-          publishing: ${{ !inputs.dry_run }}
+          publishing: ${{ env.DRY_RUN != 'true' }}
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: catalog
@@ -56,13 +66,13 @@ jobs:
   publish:
     name: Sign and publish
     needs: build
-    if: ${{ !inputs.dry_run }}
+    if: ${{ github.event_name == 'push' || !inputs.dry_run }}
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:
       contents: read
     # `production` waits for the owner's approval. Each environment holds its own signing key.
-    environment: ${{ inputs.channel == 'stable' && 'production' || 'nightly' }}
+    environment: ${{ needs.build.outputs.channel == 'stable' && 'production' || 'nightly' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -80,7 +90,7 @@ jobs:
         run: node scripts/check-current-main.mjs
       - name: Sign and upload
         env:
-          CHANNEL: ${{ inputs.channel }}
+          CHANNEL: ${{ needs.build.outputs.channel }}
           DIGEST: ${{ needs.build.outputs.digest }}
           CATALOG_SIGNING_KEY: ${{ secrets.CATALOG_SIGNING_KEY }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
