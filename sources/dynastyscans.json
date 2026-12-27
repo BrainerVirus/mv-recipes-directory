@@ -1,0 +1,44 @@
+{
+  "id": "dynastyscans",
+  "name": "Dynasty Scans",
+  "kind": "manga",
+  "pitch": {
+    "en": "Curated English yuri and romance manga archive with rich tagging",
+    "es": "Archivo curado de manga yuri y romance en inglés con etiquetas detalladas"
+  },
+  "description": {
+    "en": "Long-running English manga archive specializing in yuri, romance, and slice-of-life series.\nIncludes release-date and newly added lists, completed series, 20 tag filters, and clean JSON chapter pages.",
+    "es": "Archivo de manga en inglés especializado en yuri, romance y recuentos de la vida.\nIncluye estrenos recientes, series recién añadidas, completadas, 20 filtros de género y páginas limpias vía JSON."
+  },
+  "releaseNotes": {
+    "en": "First web-ready GET-only v2 recipe with latest, recent, completed, and 20 genre Discover sections.",
+    "es": "Primera receta v2 solo GET lista para web con novedades, recientes, completadas y 20 géneros en Explorar."
+  },
+  "palette": {
+    "sky": "#0d2420",
+    "glow": "#34d399",
+    "light": "#d1fae5",
+    "mid": "#1f6f5b",
+    "ink": "#061310"
+  },
+  "publishedAt": "2026-12-27T17:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
+  "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/dynastyscans.json",
+  "gateway": {
+    "1.0.0": {
+      "revision": 1,
+      "version": "1.0.0",
+      "digest": "b74c7d7d9fef9f2f447b9c610a7c799d9767310d9bdcc47097ea77f8c756cd78"
+    }
+  },
+  "channels": {
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0",
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/dynastyscans/1.0.0.json",
+      "webReleases": [
+        "1.0.0"
+      ]
+    }
+  }
+}

@@ -11,8 +11,8 @@
     "es": "Amplia biblioteca de manga en inglés con series clásicas, seinen y estrenos actuales.\nBúsqueda rápida, últimas actualizaciones, ranking de popularidad, listas completas de capítulos con fecha y páginas en buena calidad."
   },
   "releaseNotes": {
-    "en": "First web-ready GET-only v2 recipe.",
-    "es": "Primera receta v2 solo GET lista para web."
+    "en": "Adds trending, recently added, completed, and 20 genre Discover sections.",
+    "es": "Añade secciones de tendencias, recién añadidos, completados y 20 géneros en Explorar."
   },
   "palette": {
     "sky": "#111b2b",
@@ -22,22 +22,28 @@
     "ink": "#090f19"
   },
   "publishedAt": "2026-12-27T00:00:00Z",
-  "updatedAt": "2026-12-27T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/weebcentral.json",
   "gateway": {
     "1.0.0": {
       "revision": 1,
       "version": "1.0.0",
       "digest": "1cd7df6edf7cfc470ea20d18dca18bbf0b953a705600611460f65ca72bb8a434"
+    },
+    "1.1.0": {
+      "revision": 2,
+      "version": "1.1.0",
+      "digest": "75403b0871ad3499397d148b60fcf0894d2f535fa0f9fc935a0c3faf6c01a8df"
     }
   },
   "channels": {
     "nightly": {
       "status": "available",
-      "release": "1.0.0",
-      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/weebcentral/1.0.0.json",
+      "release": "1.1.0",
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/weebcentral/1.1.0.json",
       "webReleases": [
-        "1.0.0"
+        "1.0.0",
+        "1.1.0"
       ]
     }
   }

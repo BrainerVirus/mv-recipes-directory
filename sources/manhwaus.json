@@ -11,8 +11,8 @@
     "es": "Cómics coreanos en inglés de Manhwaus. Muchas series son solo para adultos.\nBúsqueda, novedades, populares y capítulos completos."
   },
   "releaseNotes": {
-    "en": "First version.",
-    "es": "Primera versión."
+    "en": "Adds top rated, completed, and 20 genre Discover sections.",
+    "es": "Añade secciones de mejor valorados, completados y 20 géneros en Explorar."
   },
   "palette": {
     "sky": "#2b1020",
@@ -22,13 +22,18 @@
     "ink": "#16070f"
   },
   "publishedAt": "2026-12-20T00:00:00Z",
-  "updatedAt": "2026-12-20T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/manhwaus.json",
   "gateway": {
     "1.0.0": {
       "revision": 1,
       "version": "1.0.0",
       "digest": "c1efd46b6559fa6af09298cb4211bb1247a2060406c0b0f0898e02669f2b897c"
+    },
+    "1.1.0": {
+      "revision": 2,
+      "version": "1.1.0",
+      "digest": "7d6094ac13e4d219384dd62b4b4093aeac97f9c93cf98dd614637005a5151cad"
     }
   },
   "channels": {
@@ -42,11 +47,12 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.0",
+      "release": "1.1.0",
       "webReleases": [
-        "1.0.0"
+        "1.0.0",
+        "1.1.0"
       ],
-      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/manhwaus/1.0.0.json"
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/manhwaus/1.1.0.json"
     }
   }
 }

@@ -1,0 +1,54 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "zonatmo",
+    "version": "1.1.0",
+    "revision": 2,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "aa44f86e3c122b136742ab77c12509e0a63121d682f43e5a59f0c96c011c8a8b",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/zonatmo/1.1.0.json",
+    "minHostVersion": "0.2.2",
+    "declaredDomains": [
+      "zonatmo.org",
+      "*.zonatmo.org"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseTrending",
+      "browseRecent",
+      "browseTopRated",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "es"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "MIKsPve_hoR9jmFx1sQUWo5SYEfLS6jAiZxuJzBfNZ90NK77cNbwTG4QtTrBn7MipMTPQM0zCbeUSJJsz5nEDg"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

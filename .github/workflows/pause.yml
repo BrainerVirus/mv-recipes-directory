@@ -9,7 +9,7 @@ on:
         default: pause
       source:
         type: choice
-        options: [apollcomics, asurascans, mangagoku, mangapill, manhwaus, remanga, tmomanhwa, weebcentral, zonatmo]
+        options: [apollcomics, asurascans, dynastyscans, mangagoku, mangapill, manhwaus, remanga, tmomanhwa, weebcentral, zonatmo]
       channel:
         type: choice
         options: [stable, nightly]

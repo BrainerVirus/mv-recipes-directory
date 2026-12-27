@@ -1,0 +1,52 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "manhwaus",
+    "version": "1.1.0",
+    "revision": 2,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "a767a3269d05a7427f8d4b90b4d5dc3584644b0d04974f0d946a727c4d1ad9a3",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/manhwaus/1.1.0.json",
+    "minHostVersion": "0.2.2",
+    "declaredDomains": [
+      "manhwaus.net",
+      "*.manhwaus.net"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseTopRated",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "4FQwXzTWTlcuIjCXOPo0TtTkgj6Mx8CzRupHuqjCF4GSt1V6uPfWFZ9KAdaHhS0hOfT7b0pU6T2mr6WHMvghAA"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

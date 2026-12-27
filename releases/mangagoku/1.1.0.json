@@ -1,0 +1,53 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "mangagoku",
+    "version": "1.1.0",
+    "revision": 3,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "0e1f860766ea66d77b90063a2e597bb4902b597129e43daf61147b19a1238b6a",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/mangagoku/1.1.0.json",
+    "minHostVersion": "0.2.2",
+    "declaredDomains": [
+      "www.mangagoku.com",
+      "*.2xstorage.com",
+      "*.waitst.com"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseRecent",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "sBggjj5_of7vdDgJzmC4750Av2oJ1qm3Ir21-zu-a0LUKueG4wPR0-110ued1DT8mFbZqUWk7dQe7mb_6kiuBg"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}
