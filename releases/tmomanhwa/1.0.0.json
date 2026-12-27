@@ -1,0 +1,48 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "tmomanhwa",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "4797d04ce8a894a770e77f01f378cd724f166f7fe002365b3c87406b01248b75",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/tmomanhwa/1.0.0.json",
+    "declaredDomains": [
+      "tmomanhwa.com",
+      "*.tmomanhwa.com"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "es"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "eD2VBREP_T67fqK4SwmZENZTOoBzsxlHFLH59BpSlBmcD221o2qsYgR09TiBOVqXjg2859Q1lKQ7pJZmojAMAQ"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

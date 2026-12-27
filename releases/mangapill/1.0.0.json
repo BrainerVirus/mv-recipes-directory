@@ -1,0 +1,48 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "mangapill",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "98edf6c903a12f76e05938a5872c96c57d100f54447bc361a0fbe88a927b861f",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/mangapill/1.0.0.json",
+    "declaredDomains": [
+      "mangapill.com",
+      "cdn.readdetectiveconan.com"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": false,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "9a3JkjDmOpqo3xdt8H0gxD7DwCuMLMan7Jg_wrL2Z_wrfo2jcorsksIhjKSaBqUFDZW3ul8aFtxaXtb1D7mfBA"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

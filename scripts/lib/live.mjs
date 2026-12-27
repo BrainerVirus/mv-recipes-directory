@@ -26,8 +26,8 @@ const sameSet = (left, right) =>
   canonicalText([...(left ?? [])].sort()) === canonicalText([...(right ?? [])].sort());
 
 /** The live bundle of a source, after checking its signature and its recipe. */
-export async function fetchBundle(source, fetchImpl) {
-  const bundle = await fetchJson(source.bundleUrl, fetchImpl);
+export async function fetchBundle(source, fetchImpl, bundleUrl = source.bundleUrl) {
+  const bundle = await fetchJson(bundleUrl, fetchImpl);
   const { descriptor, publisherKeys, recipe } = isObject(bundle) ? bundle : {};
   const key = descriptorKey({ descriptor, publisherKeys });
   const agrees =
@@ -48,8 +48,8 @@ export async function fetchBundle(source, fetchImpl) {
  * Compares the accepted release with the live one. A newer live release is only a warning: the
  * other channel may be trying it out, and it must not stop this one from publishing.
  */
-export async function checkLive(source, release, fetchImpl) {
-  const live = await fetchBundle(source, fetchImpl);
+export async function checkLive(source, release, fetchImpl, bundleUrl = source.bundleUrl) {
+  const live = await fetchBundle(source, fetchImpl, bundleUrl);
   if (canonicalText(live) === canonicalText(release)) return null;
   const { version, revision } = live.descriptor;
   if (revision > release.descriptor.revision) {

@@ -109,11 +109,11 @@ test("directory.json entries pass shape validation and list Remanga as Desktop o
   directory.forEach((entry, index) => validateEntryShape(entry, index, (msg) => errors.push(msg)));
   assert.deepEqual(errors, []);
 
-  const remanga = directory.find((entry) => entry.repo.endsWith("/mv-recipes-remanga"));
-  assert.ok(remanga, "expected mv-recipes-remanga entry in directory.json");
-  assert.equal(remanga.official, true);
-  assert.deepEqual(remanga.platforms, ["desktop"]);
-  assert.equal(remanga.providers[0]?.id, "remanga");
+  const desktop = directory.find((entry) => entry.repo.endsWith("/mv-recipes-desktop"));
+  assert.ok(desktop, "expected mv-recipes-desktop entry in directory.json");
+  assert.equal(desktop.official, true);
+  assert.deepEqual(desktop.platforms, ["desktop"]);
+  assert.equal(desktop.providers[0]?.id, "remanga");
 });
 
 function createFakeDom() {
@@ -196,11 +196,11 @@ test("index.html renders Web + Desktop vs Desktop only badges and omits web link
   const remangaCard = familyCards.find((card) =>
     card
       .findAll((n) => n.tagName === "h3")
-      .some((h) => h.textContent === "MangaVerse Remanga-family recipes"),
+      .some((h) => h.textContent === "MangaVerse Official Desktop Recipes"),
   );
-  assert.ok(remangaCard, "expected Remanga family card");
+  assert.ok(remangaCard, "expected Desktop recipes card");
   const remangaBadges = remangaCard.findAll((n) => n.className.split(" ").includes("badge"));
-  assert.ok(remangaBadges.length >= 1, "expected platform badge on Remanga card");
+  assert.ok(remangaBadges.length >= 1, "expected platform badge on Desktop recipes card");
   assert.ok(remangaBadges.every((badge) => badge.textContent === "Desktop only"));
   const remangaActionLinks = remangaCard
     .findAll((n) => n.tagName === "nav" && n.className === "actions")
@@ -211,22 +211,23 @@ test("index.html renders Web + Desktop vs Desktop only badges and omits web link
   );
   assert.ok(remangaActionLinks[0].href.startsWith("mangaverse://install-extension?url="));
 
-  const asuraCard = familyCards.find((card) =>
+  const webCard = familyCards.find((card) =>
     card
       .findAll((n) => n.tagName === "h3")
-      .some((h) => h.textContent === "MangaVerse Asura-family recipes"),
+      .some((h) => h.textContent === "MangaVerse Official Web Recipes"),
   );
-  assert.ok(asuraCard, "expected Asura family card");
-  const asuraBadges = asuraCard.findAll((n) => n.className.split(" ").includes("badge"));
-  assert.ok(asuraBadges.length >= 1);
-  assert.ok(asuraBadges.every((badge) => badge.textContent === "Web + Desktop"));
-  const asuraActionLinks = asuraCard
-    .findAll((n) => n.tagName === "nav" && n.className === "actions")
-    .flatMap((nav) => nav.findAll((n) => n.tagName === "a"));
-  assert.deepEqual(
-    asuraActionLinks.map((a) => a.textContent),
-    ["Add to web app", "Add to desktop app"],
-  );
+  assert.ok(webCard, "expected Web recipes card");
+  const webBadges = webCard.findAll((n) => n.className.split(" ").includes("badge"));
+  assert.ok(webBadges.length >= 1);
+  assert.ok(webBadges.every((badge) => badge.textContent === "Web + Desktop"));
+  const webActionNavs = webCard.findAll((n) => n.tagName === "nav" && n.className === "actions");
+  assert.ok(webActionNavs.length >= 8, "expected action navs for all web shops");
+  for (const nav of webActionNavs) {
+    assert.deepEqual(
+      nav.findAll((n) => n.tagName === "a").map((a) => a.textContent),
+      ["Add to web app", "Add to desktop app"],
+    );
+  }
 
   const templateCard = familyCards.find((card) =>
     card

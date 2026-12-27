@@ -116,7 +116,7 @@ test("directory.json and sources describe the same families", () => {
   const listed = families.flatMap((family) =>
     family.providers.map((provider) => ({ family, provider })),
   );
-  const sources = readSources().filter((source) => source.channels.stable);
+  const sources = readSources();
   assert.deepEqual(
     listed.map(({ provider }) => provider.id).sort(),
     sources.map((source) => source.id),
@@ -127,9 +127,33 @@ test("directory.json and sources describe the same families", () => {
     const { descriptor, publisherKeys } = readRelease(provider.id, provider.version);
     assert.deepEqual(descriptor.languages, provider.languages);
     assert.equal(publisherFingerprint(publisherKeys[0]), family.fingerprintFull);
-    const web = source.channels.stable.webReleases.length > 0;
+    const channel = source.channels.stable ?? source.channels.nightly;
+    const web = channel.webReleases.length > 0;
     assert.equal(web, family.platforms.includes("web"), provider.id);
   }
+});
+
+test("per-channel bundleUrl overrides top-level bundleUrl for multi-version monorepos", async () => {
+  const stableUrl = "https://brainervirus.github.io/mv-recipes-web/signed/asurascans/1.0.0.json";
+  const nightlyUrl = "https://brainervirus.github.io/mv-recipes-web/signed/asurascans/1.1.0.json";
+  const root = rootWith((item) => {
+    item.channels.stable.bundleUrl = stableUrl;
+    item.channels.nightly.bundleUrl = nightlyUrl;
+  });
+  assert.equal(entry(build({ root, channel: "stable" })).bundleUrl, stableUrl);
+  assert.equal(entry(build({ root, channel: "nightly" })).bundleUrl, nightlyUrl);
+  const fetched = [];
+  const bundle = family();
+  await checkLive(
+    source,
+    accepted(bundle),
+    async (url) => {
+      fetched.push(url);
+      return Response.json(bundle);
+    },
+    nightlyUrl,
+  );
+  assert.deepEqual(fetched, [nightlyUrl]);
 });
 
 test("every accepted release belongs to a source", () => {

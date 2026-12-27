@@ -122,7 +122,7 @@ function checkSource(source, file) {
   checkFields(source.channels, `${file} channels`, [], CHANNELS);
   for (const [channel, listing] of Object.entries(source.channels)) {
     const where = `${file} ${channel}`;
-    checkFields(listing, where, ["status", "release", "webReleases"]);
+    checkFields(listing, where, ["status", "release", "webReleases"], ["bundleUrl"]);
     if (!["available", "draft"].includes(listing.status)) {
       throw new CatalogError(`${where}: status must be available or draft; use the Pause workflow to pause`);
     }
@@ -131,6 +131,9 @@ function checkSource(source, file) {
     }
     if (!Array.isArray(listing.webReleases)) {
       throw new CatalogError(`${where}: webReleases must be a list of versions`);
+    }
+    if (listing.bundleUrl !== undefined && (typeof listing.bundleUrl !== "string" || !listing.bundleUrl.startsWith("https://"))) {
+      throw new CatalogError(`${where}: bundleUrl must be an https URL`);
     }
   }
 }
@@ -163,6 +166,10 @@ export function readRelease(id, version, root = ROOT) {
 
 // --- The document ------------------------------------------------------------------------------
 
+export function channelBundleUrl(source, channel) {
+  return source.channels[channel]?.bundleUrl ?? source.bundleUrl;
+}
+
 function listSource(source, channel, pausedReason, root) {
   const { status, release: version, webReleases } = source.channels[channel];
   const release = readRelease(source.id, version, root);
@@ -181,7 +188,7 @@ function listSource(source, channel, pausedReason, root) {
     ...(source.palette ? { palette: source.palette } : {}),
     ...(pausedReason ? { status: "paused", pausedReason } : { status }),
     platforms: web.length > 0 ? ["desktop", "web"] : ["desktop"],
-    bundleUrl: source.bundleUrl,
+    bundleUrl: channelBundleUrl(source, channel),
     descriptor: release.descriptor,
     webReleases: web,
   };
