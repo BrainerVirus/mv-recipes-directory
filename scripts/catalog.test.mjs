@@ -59,11 +59,16 @@ test("a source is listed with its accepted release and web approval", () => {
   const document = build();
   assert.equal(document.revision, NOW / 1000);
   assert.equal(document.keyId, "mangaverse-catalog-v1");
-  const { descriptor } = readRelease("asurascans", "1.0.0");
+  const source = readJson(join(ROOT, "sources/asurascans.json"));
+  const { release, webReleases } = source.channels.stable;
+  const { descriptor } = readRelease("asurascans", release);
   const listed = entry(document);
   assert.deepEqual(listed.descriptor, descriptor);
   assert.deepEqual(listed.platforms, ["desktop", "web"]);
-  assert.equal(listed.webReleases[0].recipeDigest, descriptor.digest);
+  assert.deepEqual(
+    listed.webReleases.map((item) => item.recipeDigest),
+    webReleases.map((version) => readRelease("asurascans", version).descriptor.digest),
+  );
   assert.deepEqual(entry(document, "remanga").platforms, ["desktop"]);
   assert.ok(!("channels" in listed) && !("gateway" in listed));
 });
