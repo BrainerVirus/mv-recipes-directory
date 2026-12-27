@@ -37,6 +37,14 @@
     }
   },
   "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.1.0",
+      "webReleases": [
+        "1.1.0"
+      ],
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/zonatmo/1.1.0.json"
+    },
     "nightly": {
       "status": "available",
       "release": "1.1.0",

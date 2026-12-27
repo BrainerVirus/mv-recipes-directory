@@ -39,11 +39,12 @@
   "channels": {
     "stable": {
       "status": "available",
-      "release": "1.0.0",
+      "release": "1.1.0",
       "webReleases": [
-        "1.0.0"
+        "1.0.0",
+        "1.1.0"
       ],
-      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/manhwaus/1.0.0.json"
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/manhwaus/1.1.0.json"
     },
     "nightly": {
       "status": "available",
