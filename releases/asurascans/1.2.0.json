@@ -1,0 +1,53 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "asurascans",
+    "version": "1.2.0",
+    "revision": 3,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "c1a4899b27ad74d2d69535519dbece6b4c2ada20f5a91ff6d8ce2f6d065d1277",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/asurascans/1.2.0.json",
+    "minHostVersion": "0.2.2",
+    "declaredDomains": [
+      "asurascans.com",
+      "api.asurascans.com",
+      "cdn.asurascans.com"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseTopRated",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": false,
+      "suggestive": false,
+      "violence": true
+    },
+    "signature": "DrQqwh9xPLjZ6HV-c9pZnWQ-DPlfYPcqB1graPejnCn2r0kO0iGnakWeAM8EamkB0mn9Z0JP76vhGAIv4_VPCQ"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

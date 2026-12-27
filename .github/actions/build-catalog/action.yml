@@ -56,7 +56,7 @@ runs:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
         repository: BrainerVirus/mangaverse
-        ref: becfcbb2c943082ecc4b1cab1d0903d46b9ca97e
+        ref: 8c1fa04319c29c11eb6124764e0afe8369fed74b
         path: .mangaverse
         persist-credentials: false
     - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1

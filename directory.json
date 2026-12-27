@@ -15,7 +15,7 @@
       {
         "id": "apollcomics",
         "name": "ApollComics",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "languages": [
           "es"
         ],
@@ -29,7 +29,7 @@
       {
         "id": "asurascans",
         "name": "Asura Scans",
-        "version": "1.1.0",
+        "version": "1.2.0",
         "languages": [
           "en"
         ],
@@ -41,9 +41,23 @@
         "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/asurascans.json"
       },
       {
+        "id": "dynastyscans",
+        "name": "Dynasty Scans",
+        "version": "1.0.0",
+        "languages": [
+          "en"
+        ],
+        "contentFlags": {
+          "nsfw": true,
+          "suggestive": true,
+          "violence": false
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/dynastyscans.json"
+      },
+      {
         "id": "mangagoku",
         "name": "MangaGoku",
-        "version": "1.0.1",
+        "version": "1.1.0",
         "languages": [
           "en"
         ],
@@ -57,7 +71,7 @@
       {
         "id": "mangapill",
         "name": "MangaPill",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "languages": [
           "en"
         ],
@@ -70,8 +84,8 @@
       },
       {
         "id": "manhwaus",
-        "name": "Manhwaus (recipe)",
-        "version": "1.0.0",
+        "name": "Manhwaus",
+        "version": "1.1.0",
         "languages": [
           "en"
         ],
@@ -85,7 +99,7 @@
       {
         "id": "tmomanhwa",
         "name": "TmoManhwa",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "languages": [
           "es"
         ],
@@ -99,7 +113,7 @@
       {
         "id": "weebcentral",
         "name": "Weeb Central",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "languages": [
           "en"
         ],
@@ -113,7 +127,7 @@
       {
         "id": "zonatmo",
         "name": "ZonaTMO",
-        "version": "1.0.0",
+        "version": "1.1.0",
         "languages": [
           "es"
         ],

@@ -11,8 +11,8 @@
     "es": "Manga en inglés de MangaGoku, de muchos géneros. Algunas series son solo para adultos.\nBúsqueda, novedades, populares y capítulos completos."
   },
   "releaseNotes": {
-    "en": "Covers load correctly.",
-    "es": "Las portadas cargan bien."
+    "en": "Adds newly added, completed, and 20 genre Discover sections.",
+    "es": "Añade secciones de recién añadidos, completados y 20 géneros en Explorar."
   },
   "palette": {
     "sky": "#33180c",
@@ -22,13 +22,18 @@
     "ink": "#1a0b05"
   },
   "publishedAt": "2026-12-20T00:00:00Z",
-  "updatedAt": "2026-12-21T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangagoku.json",
   "gateway": {
     "1.0.1": {
       "revision": 1,
       "version": "1.0.0",
       "digest": "b4732296238cfc5111acde0ebced19457dfe8f0c839627adae80ae51db09edff"
+    },
+    "1.1.0": {
+      "revision": 2,
+      "version": "1.1.0",
+      "digest": "a7cf88405eb316728c55a6967c2f5c566651241da02db371776c9a4ed520d655"
     }
   },
   "channels": {
@@ -42,11 +47,12 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.1",
+      "release": "1.1.0",
       "webReleases": [
-        "1.0.1"
+        "1.0.1",
+        "1.1.0"
       ],
-      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangagoku/1.0.1.json"
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangagoku/1.1.0.json"
     }
   }
 }

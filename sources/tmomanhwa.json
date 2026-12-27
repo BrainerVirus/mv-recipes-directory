@@ -11,8 +11,8 @@
     "es": "Catálogo de manhwa y webtoon en español orientado a lectura vertical, incluyendo obras para adultos (+18).\nBúsqueda, biblioteca paginada, destacados +18 y capítulos completos sin cuenta."
   },
   "releaseNotes": {
-    "en": "First web-ready GET-only v2 recipe.",
-    "es": "Primera receta v2 solo GET lista para web."
+    "en": "Adds newly added series and 18 genre Discover sections.",
+    "es": "Añade secciones de nuevas obras y 18 géneros en Explorar."
   },
   "palette": {
     "sky": "#2c111a",
@@ -22,22 +22,28 @@
     "ink": "#17080d"
   },
   "publishedAt": "2026-12-27T00:00:00Z",
-  "updatedAt": "2026-12-27T00:00:00Z",
+  "updatedAt": "2026-12-27T17:00:00Z",
   "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/tmomanhwa.json",
   "gateway": {
     "1.0.0": {
       "revision": 1,
       "version": "1.0.0",
       "digest": "0e04d0a2e490adbecc2bec7427486a87cc63cdade1a8d74489c5097def92eadc"
+    },
+    "1.1.0": {
+      "revision": 2,
+      "version": "1.1.0",
+      "digest": "5e7f10f57acf0378acae1e56b85173e45c06a56fbdd8afcb4f6bd07d84f16905"
     }
   },
   "channels": {
     "nightly": {
       "status": "available",
-      "release": "1.0.0",
-      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/tmomanhwa/1.0.0.json",
+      "release": "1.1.0",
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/tmomanhwa/1.1.0.json",
       "webReleases": [
-        "1.0.0"
+        "1.0.0",
+        "1.1.0"
       ]
     }
   }
