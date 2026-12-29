@@ -32,6 +32,14 @@
     }
   },
   "channels": {
+    "stable": {
+      "status": "available",
+      "release": "1.0.0",
+      "webReleases": [
+        "1.0.0"
+      ],
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/flamecomics/1.0.0.json"
+    },
     "nightly": {
       "status": "available",
       "release": "1.0.0",
