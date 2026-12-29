@@ -1,0 +1,54 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "mangasushi",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "6ebd6b0915dfb6c092a85bebc625d91131c8cf440516dbc58ed5653b4981b214",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/mangasushi/1.0.0.json",
+    "minHostVersion": "0.2.2",
+    "declaredDomains": [
+      "mangasushi.org",
+      "*.mangasushi.org"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseTrending",
+      "browseRecent",
+      "browseTopRated",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "r59uYcnCRLlbb9RQjuAxDDDK8s7Q47g-ebw1YUmtPfW2a0gPmLtuEToyZvE_5tAA6LbkeRO2iBMm322UMn8hBw"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}
