@@ -1,0 +1,52 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "olympus",
+    "version": "1.0.0",
+    "revision": 1,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "60da5f9bee76bd16e38e8deddabba30caf43adaaf634c2f1259b360238981c2e",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/olympus/1.0.0.json",
+    "minHostVersion": "0.2.2",
+    "declaredDomains": [
+      "olympusxyz.com",
+      "img.imolbl1.site"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseTrending",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "es"
+    ],
+    "contentFlags": {
+      "nsfw": false,
+      "suggestive": true,
+      "violence": true
+    },
+    "signature": "DXmsJHYUpDVoCPJ_Gi7-XboiCX5gB8l7jf-E9n6uwaM8Zo-UvqftIKTi4nhChZf34K095gTPyHJ5Q7smDUr0CA"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

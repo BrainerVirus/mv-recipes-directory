@@ -1,0 +1,44 @@
+{
+  "id": "olympus",
+  "name": "Olympus Scanlation",
+  "kind": "manhwa",
+  "pitch": {
+    "en": "Spanish manhwa and manhua scanlation hub with rankings and full JSON API",
+    "es": "Catálogo en español de manhwa y manhua con rankings y API JSON completa"
+  },
+  "description": {
+    "en": "Spanish-language manhwa and manhua catalog translated by Olympus Scanlation and partner teams.\nFeatures instant client-filtered catalog search, latest chapter drops, monthly and all-time rankings, completed series, 20 genre filters, paginated chapter feeds, and WebP pages.",
+    "es": "Catálogo en español de manhwa y manhua traducido por Olympus Scanlation y sus grupos colaboradores.\nIncluye búsqueda instantánea sobre el catálogo, últimos capítulos, rankings mensuales e históricos, series finalizadas, 20 géneros, capítulos paginados y páginas en WebP."
+  },
+  "releaseNotes": {
+    "en": "First web-ready GET-only v2 recipe with clientFilter catalog search, latest updates, all-time popular, monthly trending, completed series, and 20 genre Discover sections.",
+    "es": "Primera receta v2 solo GET lista para web con búsqueda clientFilter sobre el catálogo, novedades, populares, tendencias mensuales, finalizadas y 20 géneros en Explorar."
+  },
+  "palette": {
+    "sky": "#1c180f",
+    "glow": "#eab308",
+    "light": "#fef3c7",
+    "mid": "#856214",
+    "ink": "#0e0c07"
+  },
+  "publishedAt": "2026-12-29T08:42:00Z",
+  "updatedAt": "2026-12-29T08:42:00Z",
+  "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/olympus.json",
+  "gateway": {
+    "1.0.0": {
+      "revision": 1,
+      "version": "1.0.0",
+      "digest": "27c32f21e8b2a7bd6def4e61c8b77db9851803e3d0bfcd12fb6a2f4341fb1fd4"
+    }
+  },
+  "channels": {
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0",
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/olympus/1.0.0.json",
+      "webReleases": [
+        "1.0.0"
+      ]
+    }
+  }
+}

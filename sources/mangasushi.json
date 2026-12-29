@@ -1,0 +1,44 @@
+{
+  "id": "mangasushi",
+  "name": "MangaSushi",
+  "kind": "manga",
+  "pitch": {
+    "en": "English fantasy and isekai manga scanlations with full chapter feeds",
+    "es": "Scanlations en inglés de manga de fantasía e isekai con listas completas de capítulos"
+  },
+  "description": {
+    "en": "Independent English manga scanlation group focused on fantasy, action, adventure, and isekai series.\nIncludes latest, popular, trending, recently added, top-rated, completed, and 21 genre Discover sections plus full AJAX chapter feeds.",
+    "es": "Grupo independiente de scanlation de manga en inglés centrado en fantasía, acción, aventura e isekai.\nIncluye novedades, populares, en tendencia, recién añadidos, mejor valorados, completados y 21 géneros en Explorar junto con listas completas de capítulos vía AJAX."
+  },
+  "releaseNotes": {
+    "en": "First web-ready v2 recipe with reviewed POST AJAX chapters, 5-star scores, and latest, popular, trending, recent, top-rated, completed, and 21 genre Discover sections.",
+    "es": "Primera receta v2 lista para web con capítulos AJAX vía POST revisado, puntuaciones de 5 estrellas y secciones de novedades, populares, en tendencia, recientes, mejor valorados, completados y 21 géneros en Explorar."
+  },
+  "palette": {
+    "sky": "#191e20",
+    "glow": "#f96b5b",
+    "light": "#ffe4df",
+    "mid": "#b84239",
+    "ink": "#0d1012"
+  },
+  "publishedAt": "2026-12-29T08:40:00Z",
+  "updatedAt": "2026-12-29T08:40:00Z",
+  "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangasushi.json",
+  "gateway": {
+    "1.0.0": {
+      "revision": 1,
+      "version": "1.0.0",
+      "digest": "545f332934b24a0e060b9d54a81317852fe50b61cf1a23d31cfd2810275953c7"
+    }
+  },
+  "channels": {
+    "nightly": {
+      "status": "available",
+      "release": "1.0.0",
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangasushi/1.0.0.json",
+      "webReleases": [
+        "1.0.0"
+      ]
+    }
+  }
+}

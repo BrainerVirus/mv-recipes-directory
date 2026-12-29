@@ -55,6 +55,20 @@
         "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/dynastyscans.json"
       },
       {
+        "id": "flamecomics",
+        "name": "Flame Comics",
+        "version": "1.0.0",
+        "languages": [
+          "en"
+        ],
+        "contentFlags": {
+          "nsfw": false,
+          "suggestive": false,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/flamecomics.json"
+      },
+      {
         "id": "mangagoku",
         "name": "MangaGoku",
         "version": "1.1.0",
@@ -83,6 +97,20 @@
         "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangapill.json"
       },
       {
+        "id": "mangasushi",
+        "name": "MangaSushi",
+        "version": "1.0.0",
+        "languages": [
+          "en"
+        ],
+        "contentFlags": {
+          "nsfw": true,
+          "suggestive": true,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/mangasushi.json"
+      },
+      {
         "id": "manhwaus",
         "name": "Manhwaus",
         "version": "1.1.0",
@@ -95,6 +123,20 @@
           "violence": true
         },
         "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/manhwaus.json"
+      },
+      {
+        "id": "olympus",
+        "name": "Olympus Scanlation",
+        "version": "1.0.0",
+        "languages": [
+          "es"
+        ],
+        "contentFlags": {
+          "nsfw": false,
+          "suggestive": true,
+          "violence": true
+        },
+        "installUrl": "https://brainervirus.github.io/mv-recipes-web/signed/olympus.json"
       },
       {
         "id": "tmomanhwa",
