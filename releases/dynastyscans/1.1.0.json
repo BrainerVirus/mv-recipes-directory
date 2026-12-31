@@ -1,0 +1,51 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "dynastyscans",
+    "version": "1.1.0",
+    "revision": 2,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "522dd9957deb88ff18dba90453927bfafe75a3bfc02dec385b4b4d57dd6285fc",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/dynastyscans/1.1.0.json",
+    "minHostVersion": "0.2.4",
+    "declaredDomains": [
+      "dynasty-scans.com"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseRecent",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": true,
+      "suggestive": true,
+      "violence": false
+    },
+    "signature": "brv8FncwO9zGXbqORoaKv5S5HQ6DsmPSf7n58UIn83lJR27NdaLgBcCE3g_pnmNjtsi7P-XdmyOSO_i-8TV4Cw"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}
