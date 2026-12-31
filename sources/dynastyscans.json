@@ -11,8 +11,8 @@
     "es": "Archivo de manga en inglés especializado en yuri, romance y recuentos de la vida.\nIncluye estrenos recientes, series recién añadidas, completadas, 20 filtros de género y páginas limpias vía JSON."
   },
   "releaseNotes": {
-    "en": "First web-ready GET-only v2 recipe with latest, recent, completed, and 20 genre Discover sections.",
-    "es": "Primera receta v2 solo GET lista para web con novedades, recientes, completadas y 20 géneros en Explorar."
+    "en": "Adds the cover-illustrated popular Discover section and series status on title pages.",
+    "es": "Añade la sección de populares con portadas en Explorar y el estado de la serie en la ficha del título."
   },
   "palette": {
     "sky": "#0d2420",
@@ -22,13 +22,18 @@
     "ink": "#061310"
   },
   "publishedAt": "2026-12-27T17:00:00Z",
-  "updatedAt": "2026-12-27T17:00:00Z",
+  "updatedAt": "2026-12-31T16:50:00Z",
   "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/dynastyscans.json",
   "gateway": {
     "1.0.0": {
       "revision": 1,
       "version": "1.0.0",
       "digest": "b74c7d7d9fef9f2f447b9c610a7c799d9767310d9bdcc47097ea77f8c756cd78"
+    },
+    "1.1.0": {
+      "revision": 2,
+      "version": "1.1.0",
+      "digest": "7345db91ba2562365ad1fcf1b956c1c5b53b6b2d6fcc6e64c8364a6e8740cd26"
     }
   },
   "channels": {
@@ -42,10 +47,11 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.0",
-      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/dynastyscans/1.0.0.json",
+      "release": "1.1.0",
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/dynastyscans/1.1.0.json",
       "webReleases": [
-        "1.0.0"
+        "1.0.0",
+        "1.1.0"
       ]
     }
   }

@@ -1,0 +1,52 @@
+{
+  "descriptor": {
+    "formatVersion": 2,
+    "descriptorType": "recipe",
+    "registryId": "mangaverse-web",
+    "publisherId": "brainervirus",
+    "providerId": "flamecomics",
+    "version": "1.1.0",
+    "revision": 2,
+    "keyId": "mangaverse-web-key-1",
+    "digest": "357077562614a90ad3e36d328242d65a89e120ce385845ac6a295aefc2baba8f",
+    "artifactLocator": "https://brainervirus.github.io/mv-recipes-web/recipes/flamecomics/1.1.0.json",
+    "minHostVersion": "0.2.4",
+    "declaredDomains": [
+      "flamecomics.xyz",
+      "cdn.flamecomics.xyz"
+    ],
+    "permissions": [
+      "network.http",
+      "storage.local"
+    ],
+    "operations": [
+      "search",
+      "browseLatest",
+      "browsePopular",
+      "browseTrending",
+      "browseFinished",
+      "browseGenre",
+      "detail",
+      "chapters",
+      "pages"
+    ],
+    "languages": [
+      "en"
+    ],
+    "contentFlags": {
+      "nsfw": false,
+      "suggestive": false,
+      "violence": true
+    },
+    "signature": "_FG-J24_QBmRTs9VuQU6qrC-mxPdKdgwpYn4b3GMsQC9ulSRFnEd97Lt-eQtF-0gG2IR_mO60i2q3gGkALcFAQ"
+  },
+  "publisherKeys": [
+    {
+      "algorithm": "Ed25519",
+      "publisherId": "brainervirus",
+      "keyId": "mangaverse-web-key-1",
+      "publicKey": "Gz2bCn5ssfENtFXSG9rCMTq0QBL16KO0URQgelSqy9A",
+      "status": "active"
+    }
+  ]
+}

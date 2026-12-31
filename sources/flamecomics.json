@@ -11,8 +11,8 @@
     "es": "Catálogo en inglés centrado en manhwa de acción, fantasía, murim y regresión.\nBúsqueda rápida con filtrado local sobre todo el índice de series, novedades y populares de portada, 20 filtros de género, listas completas de capítulos en JSON e imágenes directas desde CDN."
   },
   "releaseNotes": {
-    "en": "First web-ready GET-only v2 recipe with client-filtered catalog search, latest and popular lists, 20 genre Discover sections, JSON chapter feeds, and direct CDN pages.",
-    "es": "Primera receta v2 solo GET lista para web con búsqueda por filtrado local, novedades y populares, 20 géneros en Explorar, capítulos en JSON y páginas directas desde CDN."
+    "en": "Adds direct CDN covers across search and every Discover list, plus Staff Picks (trending), completed series, series status, and latest chapter dates.",
+    "es": "Añade portadas directas desde CDN en búsqueda y en todas las listas de Explorar, además de destacados, series completadas, estado y fechas del último capítulo."
   },
   "palette": {
     "sky": "#23110c",
@@ -22,13 +22,18 @@
     "ink": "#120805"
   },
   "publishedAt": "2026-12-29T08:40:00Z",
-  "updatedAt": "2026-12-29T08:40:00Z",
+  "updatedAt": "2026-12-31T16:50:00Z",
   "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/flamecomics.json",
   "gateway": {
     "1.0.0": {
       "revision": 1,
       "version": "1.0.0",
       "digest": "384ea39bef19f96f39477fba7cbedf0ccb7dd8cc5a21d1b73ee95ebffe84e3ca"
+    },
+    "1.1.0": {
+      "revision": 2,
+      "version": "1.1.0",
+      "digest": "ce61703215b2ed13b3752a3a2320f5334a0afb8fbdb857e7d7801cf8cf544ec4"
     }
   },
   "channels": {
@@ -42,10 +47,11 @@
     },
     "nightly": {
       "status": "available",
-      "release": "1.0.0",
-      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/flamecomics/1.0.0.json",
+      "release": "1.1.0",
+      "bundleUrl": "https://brainervirus.github.io/mv-recipes-web/signed/flamecomics/1.1.0.json",
       "webReleases": [
-        "1.0.0"
+        "1.0.0",
+        "1.1.0"
       ]
     }
   }
